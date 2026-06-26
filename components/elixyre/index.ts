@@ -1,0 +1,9 @@
+export { Navbar } from "./Navbar";
+export { Hero } from "./Hero";
+export { Services } from "./Services";
+export { WhyElixyre } from "./WhyElixyre";
+export { Method } from "./Method";
+export { Realizations } from "./Realizations";
+export { About } from "./About";
+export { Contact } from "./Contact";
+export { Footer } from "./Footer";
