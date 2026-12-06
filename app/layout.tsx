@@ -1,66 +1,61 @@
+import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
+import { Footer } from '@/components/site/Footer';
+import { Nav } from '@/components/site/Nav';
+import { site } from '@/content/site';
 import './globals.css';
-import type { Metadata } from 'next';
+
+const inter = localFont({
+  src: './fonts/inter-latin-var.woff2',
+  variable: '--font-inter',
+  weight: '100 900',
+  display: 'swap',
+});
+
+// Police à chasse fixe des écrans dessinés dans la scène 3D ; pas de préchargement.
+const jbm = localFont({
+  src: './fonts/jetbrains-mono-latin-var.woff2',
+  variable: '--font-jbm',
+  weight: '100 800',
+  display: 'swap',
+  preload: false,
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://elixyre.fr'),
-  title: 'Elixyre - Automatisation IA pour entreprises',
-  description:
-    "J'aide les indépendants, TPE et PME à gagner du temps grâce à des agents IA, des automatisations et des workflows sur mesure. Automatisez vos tâches répétitives.",
-  keywords: [
-    'automatisation',
-    'intelligence artificielle',
-    'IA',
-    'workflow',
-    'agents IA',
-    'TPE',
-    'PME',
-    'indépendants',
-    'productivité',
-  ],
-  authors: [{ name: 'Elixyre' }],
-  creator: 'Elixyre',
-  publisher: 'Elixyre',
-  robots: {
-    index: true,
-    follow: true,
+  metadataBase: new URL(site.url),
+  title: {
+    default: 'Elixyre — Studio digital & tech : design, développement, automatisation, IA',
+    template: '%s · Elixyre',
   },
-  openGraph: {
-    type: 'website',
-    locale: 'fr_FR',
-    url: 'https://elixyre.fr',
-    siteName: 'Elixyre',
-    title: 'Elixyre - Automatisation IA pour entreprises',
-    description:
-      "Automatisez les tâches répétitives de votre entreprise grâce à l'IA. Solutions sur mesure pour indépendants, TPE et PME.",
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Elixyre - Automatisation IA',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Elixyre - Automatisation IA pour entreprises',
-    description:
-      "Automatisez les tâches répétitives de votre entreprise grâce à l'IA.",
-    images: ['/og-image.png'],
-  },
-  alternates: {
-    canonical: 'https://elixyre.fr',
-  },
+  description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.founder }],
+  creator: site.founder,
+  alternates: { canonical: '/' },
+  formatDetection: { telephone: false },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = {
+  themeColor: '#f6f1ea',
+  colorScheme: 'light',
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className="scroll-smooth">
-      <body className="antialiased">{children}</body>
+    <html lang="fr" className={`${inter.variable} ${jbm.variable}`}>
+      <body>
+        <a
+          href="#contenu"
+          className="sr-only z-50 rounded-full bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        >
+          Aller au contenu
+        </a>
+        <Nav />
+        <main id="contenu" tabIndex={-1} className="outline-none">
+          {children}
+        </main>
+        <Footer />
+      </body>
     </html>
   );
 }
