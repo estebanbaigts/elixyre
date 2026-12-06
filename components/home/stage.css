@@ -1,0 +1,162 @@
+/*
+  Hero + « un projet, quatre couches ».
+  Par défaut (mobile, mouvement réduit, sans JavaScript) : texte, affiche, puis section statique des couches.
+  Avec la classe html.has-3d (bureau, mouvement autorisé) : une seule scène épinglée, pilotée par le défilement.
+*/
+.stage {
+  position: relative;
+  text-align: center;
+}
+
+.stage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: clamp(56px, 8vh, 96px) 24px 0;
+}
+
+.hero-poster {
+  display: block;
+  width: min(1080px, 100%);
+  margin: 20px auto 0;
+  padding-inline: 8px;
+}
+
+.stage-title,
+.stage-labels {
+  display: none;
+}
+
+/* ---- Mode 3D ---- */
+.has-3d .stage {
+  height: 100vh;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+}
+
+.has-3d .hero-poster {
+  display: none;
+}
+
+/* Le contenu des couches reste lisible par les lecteurs d’écran, mais n’est plus affiché. */
+.has-3d .layers-static {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.has-3d .stage-title {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: clamp(40px, 8vh, 88px);
+  padding-inline: 24px;
+  visibility: hidden;
+}
+
+.has-3d .stage-labels {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  text-align: left;
+}
+
+.stage-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+
+.stage-label-in {
+  display: flex;
+  align-items: center;
+  transform: translateY(-50%);
+  visibility: hidden;
+}
+
+.stage-line {
+  position: relative;
+  height: 1px;
+  flex: none;
+  background: #bdae9f;
+}
+
+.stage-line::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-paper);
+  border: 2px solid var(--color-accent);
+}
+
+.stage-text {
+  width: min(400px, 32vw);
+  padding-left: 18px;
+}
+
+.stage-text b {
+  display: block;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.stage-text span {
+  display: block;
+  margin-top: 3px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--color-ink-2);
+}
+
+.stage-text em,
+.layers-static em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+@media (max-height: 820px) {
+  .stage-text b {
+    font-size: 17px;
+  }
+
+  .stage-text span {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+}
+
+/* Sur petit écran, l’affiche peut déborder un peu : la pile y gagne en présence. */
+@media (max-width: 640px) {
+  .hero-poster {
+    width: 128%;
+    margin-left: -14%;
+    padding-inline: 0;
+  }
+}

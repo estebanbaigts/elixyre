@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { Footer } from '@/components/site/Footer';
 import { Nav } from '@/components/site/Nav';
+import { STAGE_QUERY } from '@/components/home/stage-query';
 import { site } from '@/content/site';
 import './globals.css';
 
@@ -40,9 +41,16 @@ export const viewport: Viewport = {
   colorScheme: 'light',
 };
 
+// Décide avant le premier affichage si le hero sera en 3D, pour éviter un saut de mise en page.
+// Si le script de la scène ne démarre pas dans les 8 s, on revient à la version statique.
+const stageBoot = `try{if(matchMedia(${JSON.stringify(STAGE_QUERY)}).matches){var d=document.documentElement;d.classList.add('has-3d');setTimeout(function(){if(!window.__elxStage)d.classList.remove('has-3d')},8000)}}catch(e){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${inter.variable} ${jbm.variable}`}>
+    <html lang="fr" className={`${inter.variable} ${jbm.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: stageBoot }} />
+      </head>
       <body>
         <a
           href="#contenu"
