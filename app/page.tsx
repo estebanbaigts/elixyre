@@ -1,6 +1,7 @@
 import { Expertises } from '@/components/home/Expertises';
 import { HeroStage } from '@/components/home/HeroStage';
 import { Realisations } from '@/components/home/Realisations';
+import { APropos, Faq, Methode, Pourquoi } from '@/components/home/Studio';
 import { Choreography } from '@/components/motion/Choreography';
 
 export default function Home() {
@@ -9,6 +10,10 @@ export default function Home() {
       <HeroStage />
       <Expertises />
       <Realisations />
+      <Methode />
+      <Pourquoi />
+      <APropos />
+      <Faq />
       <Choreography />
     </>
   );
