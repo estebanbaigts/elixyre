@@ -1,0 +1,79 @@
+/* Filtres : chaque projet porte ses catégories dans data-cats. */
+.projects[data-filter="webdesign"] [data-cats]:not([data-cats~="webdesign"]),
+.projects[data-filter="developpement"] [data-cats]:not([data-cats~="developpement"]),
+.projects[data-filter="automatisation"] [data-cats]:not([data-cats~="automatisation"]),
+.projects[data-filter="ia"] [data-cats]:not([data-cats~="ia"]) {
+  display: none;
+}
+
+/* Ocean : tuile arrondie dans la colonne de contenu, qui s'élargit jusqu'aux bords au défilement. */
+.ocean {
+  --ix: max(24px, calc((100% - 1200px) / 2));
+  --r: 28px;
+}
+
+.ocean-frame {
+  position: relative;
+  overflow: hidden;
+  min-height: 620px;
+  color: #fff;
+  clip-path: inset(0 var(--ix) round var(--r));
+}
+
+@media (min-width: 768px) {
+  .ocean-frame {
+    height: 660px;
+  }
+}
+
+.ocean-media {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+}
+
+.ocean-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgb(3 14 36 / 0.72) 0%,
+    rgb(3 14 36 / 0) 46%,
+    rgb(3 14 36 / 0) 62%,
+    rgb(3 14 36 / 0.78) 100%
+  );
+}
+
+.product-img {
+  transition: transform 1.2s var(--ease-out-soft);
+}
+
+article:hover .product-img {
+  transform: scale(1.03);
+}
+
+.morning-diagram text {
+  font-family: var(--font-sans);
+}
+
+.pulse {
+  fill: none;
+  stroke: var(--color-soft);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 4 22;
+  animation: elx-flow 1.6s linear infinite;
+}
+
+@keyframes elx-flow {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+}

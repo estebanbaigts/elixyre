@@ -1,80 +1,312 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+/*
+  Elixyre — système visuel « Chaleureux. Précis. Construit. »
+  Lin, sable et cacao ; un seul accent, la terre cuite.
+  Contrastes WCAG (sur fond lin #F6F1EA) :
+    ink    #2B2521  13,4:1      ink-2  #675C54  5,8:1
+    ink-3  #8E8177  3,4:1  → grands textes uniquement (≥ 24 px)
+    accent #A9442A  5,3:1 ; texte blanc sur accent 5,9:1
+*/
+@theme {
+  --color-bg: #f6f1ea;
+  --color-tile: #eee6db;
+  --color-paper: #fcfaf6;
+  --color-field: #fffdf9;
+  --color-line: #e2d8cb;
+  --color-line-strong: #d8ccbd;
+  --color-ink: #2b2521;
+  --color-ink-2: #675c54;
+  --color-ink-3: #8e8177;
+  --color-accent: #a9442a;
+  --color-accent-strong: #8f3820;
+  --color-soft: #f0a982;
+  --color-night: #2a211c;
+  --color-night-2: #33291f;
+  --color-mute: #b9ada2;
+  --color-danger: #a1281c;
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 7%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 7%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 7%;
-    --primary: 217 91% 60%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 7%;
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 45%;
-    --accent: 217 91% 60%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 217 91% 60%;
-    --radius: 0.625rem;
-  }
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jbm), ui-monospace, "SFMono-Regular", monospace;
+
+  --radius-tile: 28px;
+  --radius-card: 20px;
+  --radius-field: 14px;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
-  * {
-    @apply border-border;
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-padding-top: 72px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
-    @apply bg-white text-gray-900 antialiased;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.52;
+    letter-spacing: -0.011em;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-semibold tracking-tight;
+  ::selection {
+    background: color-mix(in srgb, var(--color-soft) 55%, transparent);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  img,
+  canvas,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+
+  img,
+  canvas,
+  video {
+    height: auto;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 650;
   }
 }
 
 @layer components {
-  .section-padding {
-    @apply px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24;
+  .wrap {
+    width: 100%;
+    max-width: 1248px;
+    margin-inline: auto;
+    padding-inline: 24px;
   }
 
-  .section-muted {
-    @apply bg-gray-50;
+  .band {
+    padding-block: clamp(88px, 11vw, 160px);
   }
 
-  .container-custom {
-    @apply max-w-7xl mx-auto;
+  .eyebrow {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    color: var(--color-accent);
+    margin-bottom: 14px;
   }
 
-  .text-balance {
+  .h1 {
+    font-size: clamp(40px, min(5.6vw, 8.2vh), 78px);
+    line-height: 1.03;
+    font-weight: 650;
+    letter-spacing: -0.042em;
     text-wrap: balance;
   }
-}
 
-@layer utilities {
-  .text-gradient {
-    @apply bg-gradient-to-r from-elixyre to-elixyre-dark bg-clip-text text-transparent;
+  .h2 {
+    font-size: clamp(34px, 4.4vw, 62px);
+    line-height: 1.05;
+    font-weight: 650;
+    letter-spacing: -0.037em;
+    text-wrap: balance;
+  }
+
+  .h3 {
+    font-size: clamp(26px, 2.3vw, 34px);
+    line-height: 1.12;
+    font-weight: 650;
+    letter-spacing: -0.026em;
+    text-wrap: balance;
+  }
+
+  /* Deuxième ton des titres : grège, réservé aux grands textes. */
+  .muted {
+    color: var(--color-ink-3);
+  }
+
+  .lead {
+    font-size: clamp(18px, 1.5vw, 21px);
+    line-height: 1.45;
+    letter-spacing: -0.016em;
+    color: var(--color-ink-2);
+    text-wrap: pretty;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding-inline: 24px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 0.3s var(--ease-out-soft),
+      transform 0.3s var(--ease-out-soft);
+  }
+
+  .btn:hover {
+    background: var(--color-accent-strong);
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    cursor: progress;
+    opacity: 0.7;
+  }
+
+  .btn-sm {
+    min-height: 36px;
+    padding-inline: 16px;
+    font-size: 14px;
+  }
+
+  .btn-light {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  .btn-light:hover {
+    background: #efe7dc;
+  }
+
+  .lnk {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-accent);
+    font-weight: 500;
+    letter-spacing: -0.012em;
+  }
+
+  .lnk:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .lnk .chev {
+    display: inline-block;
+    transition: transform 0.3s var(--ease-out-soft);
+  }
+
+  .lnk:hover .chev {
+    transform: translateX(3px);
+  }
+
+  .tile {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-tile);
+    background: var(--color-tile);
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-ink-2);
+  }
+
+  .tag::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  /* Texte de prose (pages légales, études de cas). */
+  .prose-elx {
+    max-width: 760px;
+    color: var(--color-ink-2);
+  }
+
+  .prose-elx h2 {
+    margin-top: 56px;
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: -0.024em;
+    color: var(--color-ink);
+  }
+
+  .prose-elx h3 {
+    margin-top: 32px;
+    font-size: 20px;
+    letter-spacing: -0.018em;
+    color: var(--color-ink);
+  }
+
+  .prose-elx p,
+  .prose-elx ul,
+  .prose-elx dl {
+    margin-top: 16px;
+  }
+
+  .prose-elx ul {
+    padding-left: 1.2em;
+    list-style: disc;
+  }
+
+  .prose-elx li + li {
+    margin-top: 6px;
+  }
+
+  .prose-elx a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .prose-elx strong {
+    color: var(--color-ink);
+    font-weight: 600;
   }
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-/* Smooth scrolling for anchor links */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
