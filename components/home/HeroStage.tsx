@@ -224,6 +224,8 @@ function setupStage(stage: HTMLElement, canvas: HTMLCanvasElement, stack: StackA
       pin: true,
       scrub: 0.8,
       anticipatePin: 1,
+      // Épinglée avant tout le reste : les déclencheurs situés plus bas en dépendent.
+      refreshPriority: 1,
       invalidateOnRefresh: true,
       onUpdate: (self) => {
         progress = self.progress;
