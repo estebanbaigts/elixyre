@@ -51,7 +51,8 @@ export function Nav() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/#contact" className="btn btn-sm">
+          {/* Sous 360 px, faute de place, le contact passe dans le menu. */}
+          <Link href="/#contact" className="btn btn-sm max-[359px]:hidden">
             Parler de votre projet
           </Link>
           <button
@@ -82,7 +83,7 @@ export function Nav() {
         className="border-t border-line bg-bg md:hidden"
       >
         <ul className="wrap py-4">
-          {nav.map((item) => (
+          {[...nav, { href: '/#contact', label: 'Contact' }].map((item) => (
             <li key={item.href} className="border-b border-line last:border-0">
               <Link
                 href={item.href}

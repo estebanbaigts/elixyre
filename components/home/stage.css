@@ -5,6 +5,8 @@
 */
 .stage {
   position: relative;
+  /* L’affiche peut déborder sur mobile : on la rogne sans créer de zone de défilement. */
+  overflow-x: clip;
   text-align: center;
 }
 

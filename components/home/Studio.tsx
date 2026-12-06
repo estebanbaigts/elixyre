@@ -54,7 +54,7 @@ export function Pourquoi() {
               {reasons.main.chips.map((c) => (
                 <li
                   key={c}
-                  className="inline-flex min-h-[34px] items-center rounded-full bg-white/16 px-3.5 text-sm font-medium"
+                  className="inline-flex min-h-[34px] items-center rounded-full bg-accent-strong px-3.5 text-sm font-medium"
                 >
                   {c}
                 </li>
