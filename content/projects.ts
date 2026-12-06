@@ -26,7 +26,6 @@ export type Project = {
 
 /** Référence professionnelle : présentée telle qu’elle a été validée, sans logo. */
 export const morning = {
-  slug: 'morning',
   nature: 'Référence professionnelle · Morning',
   title: 'Automatisation du calcul des commissions.',
   kind: 'Étude de cas · Automatisation et intégration de systèmes',

@@ -1,4 +1,5 @@
-import { ArrowUpRight } from '@/components/site/Icons';
+import Link from 'next/link';
+import { ArrowUpRight, Chevron } from '@/components/site/Icons';
 import { Picture } from '@/components/site/Picture';
 import { explorationCategories, explorations, morning, ocean, products, type Project } from '@/content/projects';
 import { ProjectFilter } from './ProjectFilter';
@@ -162,9 +163,12 @@ function Ocean() {
             <p className="max-w-[560px] text-[15px] text-white/84">
               {ocean.developed} <span className="text-white/70">{ocean.stack}</span>
             </p>
-            <div className="flex flex-none items-center gap-6">
+            <div className="flex flex-none flex-wrap items-center gap-x-6 gap-y-3">
+              <Link href={`/realisations/${ocean.slug}`} className="btn btn-sm btn-light">
+                Étude de cas
+              </Link>
               {ocean.links.live && (
-                <a href={ocean.links.live.href} className="btn btn-sm btn-light">
+                <a href={ocean.links.live.href} className="lnk text-[15px] text-white">
                   {ocean.links.live.label} <ArrowUpRight />
                 </a>
               )}
@@ -214,6 +218,9 @@ function ProductCard({ project: p }: { project: Project }) {
           <dd>{p.stack}</dd>
         </dl>
         <div className="mt-auto flex flex-wrap items-center gap-x-7 gap-y-2 pt-7">
+          <Link href={`/realisations/${p.slug}`} className="lnk text-[15px]">
+            Étude de cas <Chevron />
+          </Link>
           {p.links.live && (
             <a href={p.links.live.href} className="lnk text-[15px]">
               {p.links.live.label} <ArrowUpRight />
