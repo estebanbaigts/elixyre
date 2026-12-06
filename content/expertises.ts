@@ -29,12 +29,12 @@ export const expertises: Expertise[] = [
       'Fonctionnalités sur mesure',
     ],
     image: 'flat-interface',
-    imageAlt: 'Maquette d’une page d’accueil : titre, bouton de contact et trois cartes.',
+    imageAlt: 'Maquette d’une page d’accueil : titre, bouton de contact et trois cartes.',
   },
   {
     kicker: 'Automatisation & intelligence artificielle',
     title: 'Des systèmes intelligents, branchés sur vos outils.',
-    text: 'Agents IA, workflows, traitement des e-mails et des données : nous réduisons les tâches manuelles en nous appuyant sur les outils que vous utilisez déjà.',
+    text: 'Agents IA, workflows, traitement des e-mails et des données : nous réduisons les tâches manuelles en nous appuyant sur les outils que vous utilisez déjà.',
     tools: 'Python · TypeScript · n8n · Make · OpenAI · Claude · Gemini',
     cta: auditIaUrl ? { href: auditIaUrl, label: 'Demander un audit IA' } : undefined,
     services: [
@@ -48,12 +48,12 @@ export const expertises: Expertise[] = [
       'Assistants IA internes',
     ],
     image: 'flat-ia',
-    imageAlt: 'Un message client analysé : besoin, échéance, priorité et suite à donner.',
+    imageAlt: 'Un message client analysé : besoin, échéance, priorité et suite à donner.',
   },
   {
     kicker: 'Développement de solutions sur mesure',
     title: 'Des outils métier, quand aucun logiciel ne convient.',
-    text: 'Applications web, tableaux de bord, portails clients : l’interface, le backend et les API sont conçus ensemble, et maintenus ensemble.',
+    text: 'Applications web, tableaux de bord, portails clients : l’interface, le backend et les API sont conçus ensemble, et maintenus ensemble.',
     services: [
       'Applications web',
       'Tableaux de bord',

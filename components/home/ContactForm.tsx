@@ -201,7 +201,7 @@ export function ContactForm() {
           Description du besoin
         </label>
         <p id="message-aide" className="field-hint">
-          Quelques lignes suffisent : votre activité, ce que vous voulez construire, une échéance si vous en avez une.
+          Quelques lignes suffisent : votre activité, ce que vous voulez construire, une échéance si vous en avez une.
         </p>
         <textarea
           id="contact-message"
@@ -253,7 +253,7 @@ export function ContactForm() {
           {sending ? 'Envoi en cours…' : 'Envoyer la demande'}
         </button>
         <p className="text-sm text-ink-2 md:max-w-[340px] md:text-right">
-          Vos réponses servent uniquement à vous répondre : elles nous sont transmises par e-mail, sans être
+          Vos réponses servent uniquement à vous répondre : elles nous sont transmises par e-mail, sans être
           conservées sur le site.{' '}
           <a href="/confidentialite" className="underline underline-offset-3 hover:text-ink">
             Confidentialité
@@ -318,7 +318,7 @@ function FieldError({ field, errors }: { field: Field; errors: Partial<Record<Fi
 /** Lien de secours : un e-mail déjà rempli avec les réponses du formulaire. */
 function mailto(v: Values) {
   const subject = `Demande de projet${v.type ? ` : ${projectTypes[v.type]}` : ''}`;
-  const body = [v.nom && `Nom : ${v.nom}`, v.entreprise && `Entreprise : ${v.entreprise}`, v.message && `\n${v.message.slice(0, 1500)}`]
+  const body = [v.nom && `Nom : ${v.nom}`, v.entreprise && `Entreprise : ${v.entreprise}`, v.message && `\n${v.message.slice(0, 1500)}`]
     .filter(Boolean)
     .join('\n');
   return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

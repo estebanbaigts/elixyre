@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 if (!site.legal.address.postalCode || !site.legal.address.city) {
-  console.warn('Mentions légales : code postal et ville à compléter dans content/site.ts.');
+  console.warn('Mentions légales : code postal et ville à compléter dans content/site.ts.');
 }
 
 export default function MentionsLegales() {
@@ -26,21 +26,21 @@ export default function MentionsLegales() {
         {site.legal.status.toLowerCase()}), exerçant sous le nom {site.name}.
       </p>
       <ul>
-        <li>Adresse : {postalAddress()}</li>
-        <li>SIRET : {site.legal.siret}</li>
+        <li>Adresse : {postalAddress()}</li>
+        <li>SIRET : {site.legal.siret}</li>
         <li>
-          E-mail : <a href={`mailto:${site.email}`}>{site.email}</a>
+          E-mail : <a href={`mailto:${site.email}`}>{site.email}</a>
         </li>
         <li>
-          Téléphone : <a href={site.phone.href}>{site.phone.display}</a>
+          Téléphone : <a href={site.phone.href}>{site.phone.display}</a>
         </li>
       </ul>
-      <p>Directeur de la publication : {site.founder}.</p>
+      <p>Directeur de la publication : {site.founder}.</p>
 
       <h2>Hébergement</h2>
       <p>
-        Le site est hébergé par <strong>{site.host.name}</strong>, {site.host.address}. Téléphone : {site.host.phone}.
-        Site : <a href={site.host.url}>{site.host.url.replace('https://', '')}</a>.
+        Le site est hébergé par <strong>{site.host.name}</strong>, {site.host.address}. Téléphone : {site.host.phone}.
+        Site : <a href={site.host.url}>{site.host.url.replace('https://', '')}</a>.
       </p>
 
       <h2>Propriété intellectuelle</h2>
@@ -56,9 +56,9 @@ export default function MentionsLegales() {
 
       <h2>Crédits</h2>
       <ul>
-        <li>Conception et développement : {site.name}.</li>
+        <li>Conception et développement : {site.name}.</li>
         <li>
-          Polices : Inter (Rasmus Andersson) et JetBrains Mono (JetBrains), sous licence SIL Open Font License 1.1,
+          Polices : Inter (Rasmus Andersson) et JetBrains Mono (JetBrains), sous licence SIL Open Font License 1.1,
           hébergées avec le site.
         </li>
       </ul>

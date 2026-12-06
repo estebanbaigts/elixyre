@@ -108,7 +108,7 @@ export function APropos() {
               réelle de ce que je livre.
             </p>
             <p>
-              Mon objectif : concevoir des outils qui ne sont pas seulement beaux ou performants, mais qui répondent à de
+              Mon objectif : concevoir des outils qui ne sont pas seulement beaux ou performants, mais qui répondent à de
               vraies problématiques métier.
             </p>
           </div>
@@ -132,7 +132,7 @@ export function Faq() {
           ))}
         </div>
         <p className="mt-12 text-center text-ink-2">
-          Une autre question ?{' '}
+          Une autre question ?{' '}
           <a href="#contact" className="lnk">
             Posez-la-nous <Chevron />
           </a>

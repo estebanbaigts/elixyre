@@ -2,7 +2,7 @@
 export const layers = [
   {
     name: 'Interface',
-    text: 'Ce que vos clients voient et utilisent : un site dessiné pour votre marque, rapide et accessible.',
+    text: 'Ce que vos clients voient et utilisent : un site dessiné pour votre marque, rapide et accessible.',
     expertise: 'Création web',
   },
   {

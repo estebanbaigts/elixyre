@@ -104,7 +104,7 @@ export function HeroStage() {
             priority
             className="hero-poster"
             sizes="(min-width: 1080px) 1080px, 100vw"
-            alt="Quatre plaques empilées : l’interface d’un site, son code, ses flux d’automatisation et un agent IA."
+            alt="Quatre plaques empilées : l’interface d’un site, son code, ses flux d’automatisation et un agent IA."
           />
           <div className="stage-title" aria-hidden="true">
             <p className="eyebrow">Un projet, quatre couches</p>
@@ -147,7 +147,7 @@ export function HeroStage() {
               name="layers"
               sizes="(min-width: 768px) 50vw, 100vw"
               className="mx-auto w-full max-w-[560px]"
-              alt="La même pile dépliée : interface, code, flux d’automatisation et intelligence artificielle, de haut en bas."
+              alt="La même pile dépliée : interface, code, flux d’automatisation et intelligence artificielle, de haut en bas."
             />
             <ol>
               {layers.map((l) => (

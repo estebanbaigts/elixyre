@@ -50,9 +50,9 @@ export const cases: CaseStudy[] = [
       {
         title: 'Ce que contient la scène',
         list: [
-          'Un océan simulé sur le GPU : spectre de vagues et transformée de Fourier, écume, caustiques, rayons de lumière.',
-          'Quatre zones mises en scène : Le Grand Bleu, Les Géants, Les Abysses et Les Orques.',
-          'Des baleines qui remontent respirer : souffle, sondage, éclaboussures, ruissellement et sillage.',
+          'Un océan simulé sur le GPU : spectre de vagues et transformée de Fourier, écume, caustiques, rayons de lumière.',
+          'Quatre zones mises en scène : Le Grand Bleu, Les Géants, Les Abysses et Les Orques.',
+          'Des baleines qui remontent respirer : souffle, sondage, éclaboussures, ruissellement et sillage.',
           'Un film d’ouverture synchronisé avec GSAP, quatre modes de caméra et un passage à la surface.',
           'Une fiche par espèce, avec ses sources scientifiques (NOAA Fisheries, NAMMCO).',
           'Un son d’ambiance tiré d’enregistrements réels, jamais lancé sans une action du visiteur.',
@@ -61,15 +61,15 @@ export const cases: CaseStudy[] = [
       {
         title: 'Performance, telle qu’elle a été mesurée',
         body: [
-          'Mesurée uniquement sur un Mac à puce M3 : dans Le Grand Bleu, chaque niveau de qualité dépasse 55 images par seconde. Les autres zones n’ont été vérifiées qu’avec un navigateur sans affichage, et aucune mesure n’a encore été faite sur un téléphone réel.',
-          'Chaque zone n’est téléchargée qu’à sa première visite : environ 9,7 Mo pour Le Grand Bleu, chargé dès l’ouverture ; le son n’est chargé que s’il est activé.',
+          'Mesurée uniquement sur un Mac à puce M3 : dans Le Grand Bleu, chaque niveau de qualité dépasse 55 images par seconde. Les autres zones n’ont été vérifiées qu’avec un navigateur sans affichage, et aucune mesure n’a encore été faite sur un téléphone réel.',
+          'Chaque zone n’est téléchargée qu’à sa première visite : environ 9,7 Mo pour Le Grand Bleu, chargé dès l’ouverture ; le son n’est chargé que s’il est activé.',
         ],
       },
       {
         title: 'Limites connues',
         list: [
           'Le baleineau est le modèle adulte réduit et recoloré.',
-          'La physique des éclaboussures est simplifiée : l’animal agit sur l’eau, pas l’inverse.',
+          'La physique des éclaboussures est simplifiée : l’animal agit sur l’eau, pas l’inverse.',
           'Les cinq orques sont un seul modèle à des tailles différentes.',
           'Les clics du cachalot sont synthétiques, et l’interface le signale.',
         ],
@@ -96,7 +96,7 @@ export const cases: CaseStudy[] = [
         authorHref: 'https://sketchfab.com/DigitalLife3D',
         license: 'CC BY-NC 4.0',
         licenseHref: CC_BY_NC,
-        note: 'simplifié et texturé pour le projet ; usage non commercial',
+        note: 'simplifié et texturé pour le projet ; usage non commercial',
       },
       {
         subject: 'Baleine à bosse',
@@ -106,7 +106,7 @@ export const cases: CaseStudy[] = [
         authorHref: 'https://sketchfab.com/DigitalLife3D',
         license: 'CC BY-NC 4.0',
         licenseHref: CC_BY_NC,
-        note: 'modifié pour le projet ; usage non commercial',
+        note: 'modifié pour le projet ; usage non commercial',
       },
       {
         subject: 'Grand cachalot',
@@ -130,7 +130,7 @@ export const cases: CaseStudy[] = [
       },
     ],
     creditsNote:
-      'Sons : NOAA, National Park Service et Dsw4, domaine public ; bulles, éclaboussures et clics synthétisés. Les images de cette page sont des captures de l’expérience.',
+      'Sons : NOAA, National Park Service et Dsw4, domaine public ; bulles, éclaboussures et clics synthétisés. Les images de cette page sont des captures de l’expérience.',
   },
   {
     project: byName('yumi'),
@@ -142,7 +142,7 @@ export const cases: CaseStudy[] = [
       { label: 'Plateformes', value: 'macOS 15 ou plus récent, compagnon iPhone' },
       {
         label: 'Stack',
-        value: 'Swift 6, SwiftUI et AppKit, sans dépendance tierce ; modèle d’Apple sur l’appareil, Claude, OpenAI, Gemini ou Ollama',
+        value: 'Swift 6, SwiftUI et AppKit, sans dépendance tierce ; modèle d’Apple sur l’appareil, Claude, OpenAI, Gemini ou Ollama',
       },
     ],
     sections: [
@@ -150,42 +150,42 @@ export const cases: CaseStudy[] = [
         title: 'Demander avant d’agir',
         body: [
           'Le modèle ne fait que proposer. Chaque demande devient un plan, que le code de Yumi vérifie (outils connus, arguments valides) avant toute exécution. Toute modification attend un clic, et écrire dans un service extérieur comme Notion est demandé à chaque fois.',
-          'Après l’action, Yumi vérifie le résultat : si le rappel ou le fichier n’existe pas vraiment, il le dit.',
+          'Après l’action, Yumi vérifie le résultat : si le rappel ou le fichier n’existe pas vraiment, il le dit.',
         ],
       },
       {
         title: 'Claude Code dans l’encoche',
         body: [
-          'Chaque session de Claude Code apparaît dans l’encoche avec la demande, la tâche en cours, sa progression et l’action en train de s’exécuter. Quand Claude Code demande une autorisation, l’île s’ouvre : on répond sans quitter ce que l’on fait. Tout vient des hooks de Claude Code et reste sur le Mac.',
+          'Chaque session de Claude Code apparaît dans l’encoche avec la demande, la tâche en cours, sa progression et l’action en train de s’exécuter. Quand Claude Code demande une autorisation, l’île s’ouvre : on répond sans quitter ce que l’on fait. Tout vient des hooks de Claude Code et reste sur le Mac.',
         ],
       },
       {
         title: 'Un compagnon sur iPhone',
         body: [
-          'Sur iPhone, Yumi devient un compagnon de poche, en français et en anglais : on prend soin de lui, il grandit et raconte chaque jour une anecdote vérifiée auprès d’une source fiable. Mini-jeux et widgets complètent l’application. Aucun compte, aucun serveur, aucune publicité.',
+          'Sur iPhone, Yumi devient un compagnon de poche, en français et en anglais : on prend soin de lui, il grandit et raconte chaque jour une anecdote vérifiée auprès d’une source fiable. Mini-jeux et widgets complètent l’application. Aucun compte, aucun serveur, aucune publicité.',
         ],
       },
       {
         title: 'Confidentialité',
         body: [
-          'Pas de compte, pas de télémétrie, pas de serveur. Par défaut, Yumi utilise le modèle d’Apple sur l’appareil ou un mode simple sans IA : rien ne quitte le Mac. Les messages ne partent ailleurs que si l’on branche soi-même un autre moteur.',
+          'Pas de compte, pas de télémétrie, pas de serveur. Par défaut, Yumi utilise le modèle d’Apple sur l’appareil ou un mode simple sans IA : rien ne quitte le Mac. Les messages ne partent ailleurs que si l’on branche soi-même un autre moteur.',
         ],
       },
       {
         title: 'Où en est le projet',
         list: [
           'Alpha publique, gratuite, publiée par GitHub Actions à partir du code public.',
-          'Pas encore notarisée par Apple : macOS demande une confirmation au premier lancement.',
+          'Pas encore notarisée par Apple : macOS demande une confirmation au premier lancement.',
           'Pas encore testée sur les Mac sans encoche.',
-          'Une même demande ne peut pas encore lire puis agir (« prépare ma journée »).',
+          'Une même demande ne peut pas encore lire puis agir (« prépare ma journée »).',
         ],
       },
     ],
     gallery: [
       {
         name: 'yumi-iphone',
-        alt: 'Yumi sur iPhone : écran d’accueil et besoins, anecdote du jour, jeux, mini-jeu et widgets.',
-        caption: 'Le compagnon iPhone : soins, anecdote du jour, jeux et widgets.',
+        alt: 'Yumi sur iPhone : écran d’accueil et besoins, anecdote du jour, jeux, mini-jeu et widgets.',
+        caption: 'Le compagnon iPhone : soins, anecdote du jour, jeux et widgets.',
         layout: 'wide',
       },
     ],
@@ -196,7 +196,7 @@ export const cases: CaseStudy[] = [
       'Une extension Chrome qui remplace, sur l’ordinateur, les données sensibles qu’elle reconnaît avant l’envoi à un assistant IA, puis les remet en clair dans la réponse. La table qui relie étiquettes et valeurs ne quitte pas l’ordinateur.',
     facts: [
       { label: 'Nature', value: 'Prototype open source' },
-      { label: 'Statut', value: 'Pas encore publiée sur le Chrome Web Store ; ChatGPT d’abord' },
+      { label: 'Statut', value: 'Pas encore publiée sur le Chrome Web Store ; ChatGPT d’abord' },
       { label: 'Rôle', value: 'Conception et développement' },
       { label: 'Stack', value: 'TypeScript, Manifest V3, Vitest, Playwright' },
     ],
@@ -205,8 +205,8 @@ export const cases: CaseStudy[] = [
         title: 'Comment elle fonctionne',
         steps: [
           'Vous écrivez dans ChatGPT et appuyez sur Entrée.',
-          'Si le message contient des données repérées, l’envoi est retenu : elles sont remplacées par des étiquettes ([NOM_1], [IBAN_1]…) et un bandeau les liste, valeur par valeur.',
-          'Vous relisez, puis renvoyez : le message part avec les étiquettes.',
+          'Si le message contient des données repérées, l’envoi est retenu : elles sont remplacées par des étiquettes ([NOM_1], [IBAN_1]…) et un bandeau les liste, valeur par valeur.',
+          'Vous relisez, puis renvoyez : le message part avec les étiquettes.',
           'Une fois le message affiché, l’extension le relit et signale toute donnée partie en clair.',
           'Dans la réponse, les étiquettes sont remplacées par les vraies valeurs, surlignées.',
         ],
@@ -220,17 +220,17 @@ export const cases: CaseStudy[] = [
       {
         title: 'Données et autorisations',
         list: [
-          'Aucun appel réseau : le repérage et le remplacement se font dans l’extension.',
+          'Aucun appel réseau : le repérage et le remplacement se font dans l’extension.',
           'La table de correspondance reste en mémoire et s’efface à la fermeture du navigateur.',
-          'Deux autorisations seulement (storage et activeTab) ; le script ne s’exécute que sur chatgpt.com.',
+          'Deux autorisations seulement (storage et activeTab) ; le script ne s’exécute que sur chatgpt.com.',
           'Moteur couvert par des tests unitaires (Vitest), extension testée de bout en bout dans Chromium (Playwright).',
         ],
       },
       {
         title: 'Limites',
         list: [
-          'Elle peut rater une donnée : il faut relire avant d’envoyer.',
-          'C’est de la pseudonymisation : le reste du texte part tel quel.',
+          'Elle peut rater une donnée : il faut relire avant d’envoyer.',
+          'C’est de la pseudonymisation : le reste du texte part tel quel.',
           'Les PDF et les images ne sont pas masqués.',
           'Chrome sur ordinateur seulement.',
         ],
@@ -245,8 +245,8 @@ export const cases: CaseStudy[] = [
       },
       {
         name: 'poterne-fenetre',
-        alt: 'La fenêtre de l’extension : site pris en charge, table de correspondance et limites.',
-        caption: 'La fenêtre de l’extension : table de correspondance et rappel des limites.',
+        alt: 'La fenêtre de l’extension : site pris en charge, table de correspondance et limites.',
+        caption: 'La fenêtre de l’extension : table de correspondance et rappel des limites.',
         layout: 'narrow',
       },
     ],

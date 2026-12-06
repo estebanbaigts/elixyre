@@ -151,7 +151,7 @@ export default async function CasePage({ params }: PageProps<'/realisations/[slu
             <ul>
               {c.credits.map((cr) => (
                 <li key={cr.work}>
-                  <strong>{cr.subject}</strong> : «&nbsp;
+                  <strong>{cr.subject}</strong>&nbsp;: «&nbsp;
                   {cr.workHref ? <a href={cr.workHref}>{cr.work}</a> : cr.work}
                   &nbsp;» par {cr.authorHref ? <a href={cr.authorHref}>{cr.author}</a> : cr.author},{' '}
                   {cr.licenseHref ? <a href={cr.licenseHref}>{cr.license}</a> : cr.license}
@@ -167,7 +167,7 @@ export default async function CasePage({ params }: PageProps<'/realisations/[slu
       <section aria-labelledby="case-cta" className="wrap mt-20 mb-24 md:mt-28 md:mb-32">
         <div className="tile px-7 py-12 text-center md:px-16 md:py-16">
           <h2 id="case-cta" className="h2">
-            Un projet en tête ?
+            Un projet en tête ?
             <span className="muted block">Parlons-en.</span>
           </h2>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">

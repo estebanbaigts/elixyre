@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { site } from '@/content/site';
 
-const image = { url: '/og.png', width: 1200, height: 630, alt: 'Elixyre, studio digital et tech : du design au développement.' };
+const image = { url: '/og.png', width: 1200, height: 630, alt: 'Elixyre, studio digital et tech : du design au développement.' };
 
 /** Métadonnées de partage (Open Graph, X) d’une page ; l’image commune est reprise partout. */
 export function share({ title, description, path }: { title: string; description: string; path: string }): Metadata {

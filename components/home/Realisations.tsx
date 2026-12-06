@@ -99,7 +99,7 @@ function MorningDiagram() {
     <svg
       viewBox="0 0 1072 250"
       role="img"
-      aria-label="Architecture simplifiée : Attio, Spendesk, Pivot et une plateforme de données interne alimentent l’automatisation, qui calcule les commissions."
+      aria-label="Architecture simplifiée : Attio, Spendesk, Pivot et une plateforme de données interne alimentent l’automatisation, qui calcule les commissions."
       className="morning-diagram h-auto w-full"
     >
       <g fill="none" stroke="#4A3D31" strokeWidth="1.5">

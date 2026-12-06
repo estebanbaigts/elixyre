@@ -16,7 +16,7 @@ export function Contact() {
         <SectionHead
           id="contact-title"
           eyebrow="Contact"
-          title="Vous avez un projet en tête ?"
+          title="Vous avez un projet en tête ?"
           muted="Construisons-le."
           lead="Décrivez votre besoin en quelques lignes. Site, outil métier, automatisation ou un peu de tout : nous revenons vers vous pour en parler."
         />
@@ -41,7 +41,7 @@ export function Contact() {
               </a>
             </div>
             <div className="tile bg-paper p-8 sm:col-span-2 lg:col-span-1" data-reveal>
-              <h3 className="text-[15px] font-semibold text-ink-2">Et ensuite ?</h3>
+              <h3 className="text-[15px] font-semibold text-ink-2">Et ensuite ?</h3>
               <ol className="contact-next">
                 {next.map((n) => (
                   <li key={n}>{n}</li>

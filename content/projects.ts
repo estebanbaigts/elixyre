@@ -46,7 +46,7 @@ export const ocean: Project = {
   name: 'Ocean: The Deep',
   nature: 'Projet personnel · Expérience WebGL',
   summary:
-    'Un film documentaire interactif, rendu en temps réel dans le navigateur : on descend sous la houle et l’on nage auprès de baleines bleues, de baleines à bosse, d’un cachalot et d’orques.',
+    'Un film documentaire interactif, rendu en temps réel dans le navigateur : on descend sous la houle et l’on nage auprès de baleines bleues, de baleines à bosse, d’un cachalot et d’orques.',
   categories: ['webdesign', 'developpement'],
   developed:
     'Océan simulé sur le GPU, quatre zones mises en scène, film d’ouverture synchronisé avec GSAP, en français et en anglais.',
@@ -96,7 +96,7 @@ export const products: Project[] = [
     links: { source: 'https://github.com/estebanbaigts/Poterne' },
     image: {
       name: 'poterne',
-      alt: 'Bandeau de l’extension Poterne : quatre données remplacées par des étiquettes avant l’envoi.',
+      alt: 'Bandeau de l’extension Poterne : quatre données remplacées par des étiquettes avant l’envoi.',
       background: '#212121',
     },
     note: 'Pas encore publiée sur le Chrome Web Store.',

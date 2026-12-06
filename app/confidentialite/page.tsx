@@ -26,7 +26,7 @@ export default function Confidentialite() {
     >
       <h2>Responsable du traitement</h2>
       <p>
-        {site.founder}, entrepreneur individuel, exerçant sous le nom {site.name}. Contact :{' '}
+        {site.founder}, entrepreneur individuel, exerçant sous le nom {site.name}. Contact :{' '}
         <a href={`mailto:${site.email}`}>{site.email}</a>.
       </p>
 
@@ -44,7 +44,7 @@ export default function Confidentialite() {
       </p>
       <h3>Acheminement et conservation</h3>
       <p>
-        Le site ne conserve pas vos réponses : elles sont vérifiées puis transmises par e-mail à {site.founder}. Elles sont
+        Le site ne conserve pas vos réponses : elles sont vérifiées puis transmises par e-mail à {site.founder}. Elles sont
         ensuite conservées dans sa messagerie le temps de traiter la demande et, au plus, trois ans après le dernier
         échange, puis supprimées.
       </p>
@@ -75,23 +75,23 @@ export default function Confidentialite() {
         </li>
       </ul>
       <p>
-        Ces sociétés sont établies aux États-Unis : des données peuvent donc être traitées hors de l’Union européenne,
+        Ces sociétés sont établies aux États-Unis : des données peuvent donc être traitées hors de l’Union européenne,
         dans le cadre des garanties prévues par leurs conditions (clauses contractuelles types de la Commission
         européenne, cadre de protection des données UE–États-Unis).
       </p>
 
       <h2>Cookies</h2>
       <p>
-        Le site ne dépose aucun cookie de mesure d’audience, de publicité ou de réseau social : aucun bandeau de
+        Le site ne dépose aucun cookie de mesure d’audience, de publicité ou de réseau social : aucun bandeau de
         consentement n’est donc nécessaire. Les polices, les images et les scripts sont servis par le site lui-même.
         Cloudflare peut déposer un cookie de sécurité strictement nécessaire (par exemple <code>__cf_bm</code>, qui sert à
-        repérer les robots) ; ce type de cookie est exempté de consentement.
+        repérer les robots) ; ce type de cookie est exempté de consentement.
       </p>
 
       <h2>Vos droits</h2>
       <p>
         Vous pouvez demander l’accès à vos données, leur rectification, leur effacement, la limitation de leur traitement
-        ou vous y opposer, ainsi que leur portabilité. Écrivez à <a href={`mailto:${site.email}`}>{site.email}</a> : une
+        ou vous y opposer, ainsi que leur portabilité. Écrivez à <a href={`mailto:${site.email}`}>{site.email}</a> : une
         réponse vous est apportée dans un délai d’un mois.
       </p>
       <p>

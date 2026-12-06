@@ -25,7 +25,7 @@ export function ProjectFilter({ target }: { target: string }) {
     }
     const shown = [...list.querySelectorAll<HTMLElement>('[data-project]')].filter((el) => el.offsetParent !== null);
     const label = categories.find((c) => c.id === filter)?.label ?? '';
-    setStatus(`${shown.length} projet${shown.length > 1 ? 's' : ''} affiché${shown.length > 1 ? 's' : ''} : ${label}.`);
+    setStatus(`${shown.length} projet${shown.length > 1 ? 's' : ''} affiché${shown.length > 1 ? 's' : ''} : ${label}.`);
     // Les sections suivantes ont bougé : on recalcule les déclencheurs d’animation.
     ScrollTrigger.refresh();
   }, [filter, target]);
