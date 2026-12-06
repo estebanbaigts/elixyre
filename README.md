@@ -80,3 +80,29 @@ Worker n’exige pas de jeton.
 Réponses de `/api/contact` : `200 {ok:true}` envoyé ; `400 spam` ;
 `403 origin|captcha` ; `413`/`415 format` ; `422 invalid` ; `429 rate` ;
 `502 send` (échec de l’envoi) ; `503 unavailable` (envoi non configuré).
+
+## Variables de build
+
+| Variable | Effet |
+| --- | --- |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Active Cloudflare Turnstile dans le formulaire et le mentionne dans la page Confidentialité. |
+| `NEXT_PUBLIC_AUDIT_IA_URL` | Affiche le lien « Demander un audit IA » dans l’expertise IA. Sans elle, rien n’apparaît. |
+
+## Pages d’information et référencement
+
+- `/mentions-legales` et `/confidentialite` lisent leurs informations dans
+  `content/site.ts` (éditeur, adresse, SIRET, hébergeur). Le build signale
+  l’adresse tant que le code postal et la ville manquent.
+- `sitemap.xml` et `robots.txt` sont générés par `app/sitemap.ts` et
+  `app/robots.ts` ; l’accueil porte des données structurées schema.org.
+- `public/_headers` : en-têtes de sécurité (CSP, HSTS…) et cache des fichiers
+  statiques, appliqués par Cloudflare.
+
+### Image de partage
+
+`public/og.png` (1200 × 630) est une capture de `assets/og/og.html`. Pour la
+refaire après une modification, avec Playwright installé :
+
+```bash
+npx playwright screenshot --viewport-size=1200,630 "file://$PWD/assets/og/og.html" public/og.png
+```

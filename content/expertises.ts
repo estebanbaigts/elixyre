@@ -1,10 +1,13 @@
 import type { ImageName } from './images';
+import { auditIaUrl } from './site';
 
 export type Expertise = {
   kicker: string;
   title: string;
   text: string;
   tools?: string;
+  /** Lien d’action facultatif, affiché sous le texte. */
+  cta?: { href: string; label: string };
   services: string[];
   image: ImageName;
   imageAlt: string;
@@ -33,6 +36,7 @@ export const expertises: Expertise[] = [
     title: 'Des systèmes intelligents, branchés sur vos outils.',
     text: 'Agents IA, workflows, traitement des e-mails et des données : nous réduisons les tâches manuelles en nous appuyant sur les outils que vous utilisez déjà.',
     tools: 'Python · TypeScript · n8n · Make · OpenAI · Claude · Gemini',
+    cta: auditIaUrl ? { href: auditIaUrl, label: 'Demander un audit IA' } : undefined,
     services: [
       'Agents IA métier',
       'Workflows automatisés',

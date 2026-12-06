@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowUpRight, Chevron } from '@/components/site/Icons';
 import { Picture } from '@/components/site/Picture';
 import { caseBySlug, cases } from '@/content/cases';
+import { share } from '@/lib/seo';
 
 export const dynamicParams = false;
 
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: PageProps<'/realisations/[slu
     title: c.project.name,
     description: c.project.summary,
     alternates: { canonical: `/realisations/${slug}` },
+    ...share({ title: `${c.project.name} · Elixyre`, description: c.project.summary, path: `/realisations/${slug}` }),
   };
 }
 

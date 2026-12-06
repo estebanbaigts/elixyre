@@ -4,6 +4,7 @@ import { Footer } from '@/components/site/Footer';
 import { Nav } from '@/components/site/Nav';
 import { STAGE_QUERY } from '@/components/home/stage-query';
 import { site } from '@/content/site';
+import { share } from '@/lib/seo';
 import './globals.css';
 
 const inter = localFont({
@@ -22,10 +23,12 @@ const jbm = localFont({
   preload: false,
 });
 
+const defaultTitle = 'Elixyre — Studio digital & tech : design, développement, automatisation, IA';
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: 'Elixyre — Studio digital & tech : design, développement, automatisation, IA',
+    default: defaultTitle,
     template: '%s · Elixyre',
   },
   description: site.description,
@@ -34,6 +37,7 @@ export const metadata: Metadata = {
   creator: site.founder,
   alternates: { canonical: '/' },
   formatDetection: { telephone: false },
+  ...share({ title: defaultTitle, description: site.description, path: '/' }),
 };
 
 export const viewport: Viewport = {

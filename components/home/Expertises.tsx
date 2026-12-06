@@ -1,3 +1,4 @@
+import { ArrowUpRight, Chevron } from '@/components/site/Icons';
 import { Picture } from '@/components/site/Picture';
 import { chain, expertises } from '@/content/expertises';
 import { SectionHead } from './SectionHead';
@@ -22,6 +23,11 @@ export function Expertises() {
                 <h3 className="h3 max-w-[460px]">{ex.title}</h3>
                 <p className="mt-4 max-w-[470px] text-ink-2">{ex.text}</p>
                 {ex.tools && <p className="mt-3.5 text-sm text-ink-2">{ex.tools}</p>}
+                {ex.cta && (
+                  <a href={ex.cta.href} className="lnk mt-6 self-start">
+                    {ex.cta.label} {ex.cta.href.startsWith('/') ? <Chevron /> : <ArrowUpRight />}
+                  </a>
+                )}
                 <ul className="mt-auto grid grid-cols-1 gap-x-7 pt-9 sm:grid-cols-2">
                   {ex.services.map((s) => (
                     <li key={s} className="border-t border-line py-2.5 text-[15px] leading-[1.35]">
