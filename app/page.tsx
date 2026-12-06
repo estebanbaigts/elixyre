@@ -1,3 +1,4 @@
+import { Contact } from '@/components/home/Contact';
 import { Expertises } from '@/components/home/Expertises';
 import { HeroStage } from '@/components/home/HeroStage';
 import { Realisations } from '@/components/home/Realisations';
@@ -13,6 +14,7 @@ export default function Home() {
       <Methode />
       <Pourquoi />
       <APropos />
+      <Contact />
       <Faq />
       <Choreography />
     </>

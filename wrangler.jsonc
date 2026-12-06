@@ -1,0 +1,23 @@
+// Déploiement Cloudflare : le Worker sert le site statique (out/) et traite /api/contact.
+// Prérequis et mise en service : voir README, section « Mise en ligne sur Cloudflare ».
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "elixyre",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "CONTACT_FROM": "formulaire@elixyre.fr",
+    "CONTACT_TO": "esteban12baigts@gmail.com"
+  },
+  // Email Routing : la destination doit être une adresse vérifiée dans le tableau de bord.
+  "send_email": [{ "name": "CONTACT_EMAIL", "destination_address": "esteban12baigts@gmail.com" }],
+  // 5 demandes par minute et par adresse IP.
+  "ratelimits": [{ "name": "CONTACT_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }]
+}

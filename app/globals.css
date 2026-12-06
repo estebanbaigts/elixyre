@@ -24,6 +24,7 @@
   --color-night: #2a211c;
   --color-night-2: #33291f;
   --color-mute: #b9ada2;
+  --color-danger: #a1281c;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-jbm), ui-monospace, "SFMono-Regular", monospace;
@@ -184,7 +185,8 @@
     transform: scale(0.98);
   }
 
-  .btn:disabled {
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
     cursor: progress;
     opacity: 0.7;
   }

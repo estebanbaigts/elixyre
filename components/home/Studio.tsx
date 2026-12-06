@@ -1,3 +1,4 @@
+import { Chevron } from '@/components/site/Icons';
 import { Picture } from '@/components/site/Picture';
 import { faq, reasons, steps } from '@/content/home';
 import { site } from '@/content/site';
@@ -121,7 +122,7 @@ export function Faq() {
   return (
     <section id="faq" aria-labelledby="faq-title" className="band">
       <div className="wrap">
-        <SectionHead id="faq-title" eyebrow="Questions fréquentes" title="Avant de nous écrire." center />
+        <SectionHead id="faq-title" eyebrow="Questions fréquentes" title="Ce que l’on nous demande souvent." center />
         <div className="faq mx-auto mt-14 max-w-[880px] border-t border-line">
           {faq.map((f, i) => (
             <details key={f.q} open={i === 0}>
@@ -130,6 +131,12 @@ export function Faq() {
             </details>
           ))}
         </div>
+        <p className="mt-12 text-center text-ink-2">
+          Une autre question ?{' '}
+          <a href="#contact" className="lnk">
+            Posez-la-nous <Chevron />
+          </a>
+        </p>
       </div>
     </section>
   );
