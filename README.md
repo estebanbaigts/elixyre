@@ -18,6 +18,7 @@ npm run lint
 npm run typecheck  # site et Worker
 npm test           # tests du schéma et du Worker (Vitest)
 npm run images     # régénère public/images/ à partir de assets/images/
+npm run icons      # régénère favicon.ico et apple-icon.png à partir de app/icon.svg
 npm run preview    # build + Worker local sur http://localhost:8787, formulaire compris
 npm run deploy     # build + déploiement Cloudflare
 ```

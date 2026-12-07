@@ -23,7 +23,7 @@ const jbm = localFont({
   preload: false,
 });
 
-const defaultTitle = 'Elixyre — Studio digital & tech : design, développement, automatisation, IA';
+const defaultTitle = 'Elixyre · Studio digital & tech : design, développement, automatisation, IA';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
