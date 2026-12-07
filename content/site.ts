@@ -13,8 +13,7 @@ export const site = {
   legal: {
     status: 'Micro-entreprise',
     siret: '935 081 315 00019',
-    // À compléter : code postal et ville (obligatoires dans les mentions légales).
-    address: { street: '3 rue des Jeûneurs', postalCode: '', city: '', country: 'France' } as PostalAddress,
+    address: { street: '3 rue des Jeûneurs', postalCode: '75002', city: 'Paris', country: 'France' } as PostalAddress,
   },
   /** Hébergeur du site, cité dans les mentions légales. */
   host: {
