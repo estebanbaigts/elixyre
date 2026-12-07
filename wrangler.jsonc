@@ -5,6 +5,8 @@
   "name": "elixyre",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
+  // Chaque branche autre que main reçoit une adresse d’aperçu en *.workers.dev (déploiement depuis GitHub).
+  "preview_urls": true,
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",
