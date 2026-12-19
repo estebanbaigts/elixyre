@@ -27,7 +27,9 @@ npm run deploy     # build + déploiement Cloudflare
 
 Les originaux sont dans `assets/images/` et déclarés dans `content/images.ts`.
 `npm run images` produit les variantes AVIF et WebP servies par le composant
-`Picture`. Les rendus de la pile (hero, couches, écrans des expertises) sont
+`Picture` ; `npm run images -- audioscope` ne traite que les images nommées.
+Les captures d’AudioScope viennent du site en ligne (studio-audioscope.fr), en
+1440 × 900 et 390 × 844. Les rendus de la pile (hero, couches, écrans des expertises) sont
 dessinés par le même code que la scène 3D (`components/home/stack.ts`).
 
 ## Hero 3D
