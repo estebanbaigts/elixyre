@@ -36,7 +36,10 @@ export function Expertises() {
                   ))}
                 </ul>
               </div>
-              <div className={`relative h-[260px] overflow-hidden sm:h-[340px] md:h-auto ${i % 2 ? 'md:order-first' : ''}`}>
+              <div
+                className={`relative h-[260px] overflow-hidden sm:h-[340px] md:h-auto ${i % 2 ? 'md:order-first' : ''}`}
+                data-clip
+              >
                 <div
                   className={`absolute top-6 w-[560px] md:top-16 md:w-[720px] ${i % 2 ? 'right-6 md:right-2' : 'left-6 md:left-2'}`}
                   data-parallax

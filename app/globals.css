@@ -301,6 +301,91 @@
   }
 }
 
+/* Trait vertical qui avance au défilement et allume chaque étape (data-rail="y", voir Choreography). */
+.vrail {
+  position: relative;
+  padding-left: 34px;
+}
+
+.vrail-track {
+  position: absolute;
+  left: 5px;
+  top: 29px;
+  bottom: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: #d9cdbe;
+}
+
+.vrail-track i {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: var(--color-accent);
+  transform-origin: center top;
+}
+
+.vrail [data-rail-step] {
+  position: relative;
+}
+
+.vrail [data-rail-step]::before {
+  content: "";
+  position: absolute;
+  top: 23px;
+  left: -34px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-tile);
+  border: 2px solid #c9bbab;
+  transition:
+    border-color 0.4s,
+    background-color 0.4s;
+}
+
+.vrail [data-rail-step].is-on::before {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
+/* Le trait s’arrête au dernier point : on masque ce qui dépasse dessous. */
+.vrail [data-rail-step]:last-child::after {
+  content: "";
+  position: absolute;
+  top: 35px;
+  bottom: 0;
+  left: -37px;
+  width: 18px;
+  background: var(--color-tile);
+}
+
+/* Apparition commune : le hero au chargement, les liens du menu mobile à l’ouverture. */
+@keyframes elx-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+@keyframes elx-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu-panel:not([hidden]) {
+    animation: elx-drop 0.35s var(--ease-out-soft);
+  }
+
+  .menu-panel:not([hidden]) li {
+    animation: elx-rise 0.55s var(--ease-out-soft) backwards;
+    animation-delay: calc(var(--i, 0) * 50ms + 40ms);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

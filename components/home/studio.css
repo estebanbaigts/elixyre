@@ -40,6 +40,62 @@
   display: none;
 }
 
+/* Petit écran : le trait descend le long des étapes. */
+@media (max-width: 1023.98px) {
+  .steps-wrap {
+    padding-left: 34px;
+  }
+
+  .steps-rail {
+    display: block;
+    position: absolute;
+    left: 5px;
+    top: 11px;
+    bottom: 0;
+    width: 2px;
+    border-radius: 2px;
+    background: #d9cdbe;
+  }
+
+  .steps-rail i {
+    position: absolute;
+    inset: 0;
+    border-radius: 2px;
+    background: var(--color-accent);
+    transform-origin: center top;
+  }
+
+  .steps li::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: -34px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-tile);
+    border: 2px solid #c9bbab;
+    transition:
+      border-color 0.4s,
+      background-color 0.4s;
+  }
+
+  .steps li.is-on::before {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+  }
+
+  .steps li:last-child::after {
+    content: "";
+    position: absolute;
+    top: 17px;
+    bottom: 0;
+    left: -37px;
+    width: 18px;
+    background: var(--color-tile);
+  }
+}
+
 @media (min-width: 1024px) {
   .steps-wrap {
     padding-top: 40px;

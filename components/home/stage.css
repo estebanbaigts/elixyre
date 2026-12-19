@@ -154,6 +154,39 @@
   }
 }
 
+/*
+  Arrivée du hero, en CSS pour démarrer dès le premier affichage, sans attendre le JavaScript.
+  « backwards » : l’animation rend la main une fois finie, GSAP peut ensuite piloter les mêmes éléments.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > * {
+    animation: elx-rise 1s var(--ease-out-soft) backwards;
+  }
+
+  .hero-copy > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .hero-copy > :nth-child(3) {
+    animation-delay: 0.18s;
+  }
+
+  .hero-copy > :nth-child(4) {
+    animation-delay: 0.26s;
+  }
+
+  .hero-poster img {
+    animation: elx-poster 1.4s var(--ease-out-soft) 0.15s backwards;
+  }
+}
+
+@keyframes elx-poster {
+  from {
+    opacity: 0;
+    transform: translateY(48px) scale(0.94);
+  }
+}
+
 /* Sur petit écran, l’affiche peut déborder un peu : la pile y gagne en présence. */
 @media (max-width: 640px) {
   .hero-poster {
