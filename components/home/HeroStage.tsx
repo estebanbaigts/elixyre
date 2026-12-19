@@ -136,29 +136,36 @@ export function HeroStage() {
         <div className="wrap">
           <div className="text-center">
             <p className="eyebrow">Un projet, quatre couches</p>
-            <h2 id="couches-title" className="h2">
+            <h2 id="couches-title" className="h2" data-highlight>
               Ce que vos clients voient.
               <br />
               <span className="muted">Et tout ce qui fonctionne derrière.</span>
             </h2>
           </div>
           <div className="mt-12 grid items-center gap-10 md:grid-cols-2 md:gap-12">
-            <Picture
-              name="layers"
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="mx-auto w-full max-w-[560px]"
-              alt="La même pile dépliée : interface, code, flux d’automatisation et intelligence artificielle, de haut en bas."
-            />
-            <ol>
-              {layers.map((l) => (
-                <li key={l.name} className="border-t border-line py-4 first:border-0">
-                  <b className="block text-[19px] font-[650] tracking-[-0.02em]">{l.name}</b>
-                  <span className="mt-1 block text-[15px] leading-[1.45] text-ink-2">
-                    {l.text} <em>{l.expertise}</em>
-                  </span>
-                </li>
-              ))}
-            </ol>
+            <div data-zoom>
+              <Picture
+                name="layers"
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="mx-auto w-full max-w-[560px]"
+                alt="La même pile dépliée : interface, code, flux d’automatisation et intelligence artificielle, de haut en bas."
+              />
+            </div>
+            <div className="vrail" data-rail="y">
+              <span className="vrail-track" aria-hidden="true">
+                <i data-rail-bar />
+              </span>
+              <ol>
+                {layers.map((l) => (
+                  <li key={l.name} className="is-on border-t border-line py-4 first:border-0" data-rail-step>
+                    <b className="block text-[19px] font-[650] tracking-[-0.02em]">{l.name}</b>
+                    <span className="mt-1 block text-[15px] leading-[1.45] text-ink-2">
+                      {l.text} <em>{l.expertise}</em>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </div>
       </section>

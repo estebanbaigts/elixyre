@@ -80,11 +80,15 @@ export function Nav() {
         id={panelId}
         aria-label="Navigation principale (mobile)"
         hidden={!open}
-        className="border-t border-line bg-bg md:hidden"
+        className="menu-panel border-t border-line bg-bg md:hidden"
       >
         <ul className="wrap py-4">
-          {[...nav, { href: '/#contact', label: 'Contact' }].map((item) => (
-            <li key={item.href} className="border-b border-line last:border-0">
+          {[...nav, { href: '/#contact', label: 'Contact' }].map((item, i) => (
+            <li
+              key={item.href}
+              className="border-b border-line last:border-0"
+              style={{ '--i': i } as React.CSSProperties}
+            >
               <Link
                 href={item.href}
                 onClick={() => setOpen(false)}

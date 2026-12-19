@@ -49,9 +49,9 @@ export default function MentionsLegales() {
         reproduction ou réutilisation, totale ou partielle, demande une autorisation écrite préalable.
       </p>
       <p>
-        Les noms et marques des entreprises et outils cités appartiennent à leurs propriétaires respectifs. Les éléments
-        de tiers présentés dans les réalisations, comme les modèles 3D d’Ocean: The Deep, sont crédités sur la page du
-        projet concerné, avec leur licence.
+        Les noms et marques des entreprises et outils cités appartiennent à leurs propriétaires respectifs. Les captures
+        d’écran des réalisations montrent des sites conçus et développés par {site.name} ; les contenus et photographies
+        qui y figurent restent la propriété de leurs titulaires.
       </p>
 
       <h2>Crédits</h2>
@@ -71,7 +71,7 @@ export default function MentionsLegales() {
 
       <h2>Liens externes</h2>
       <p>
-        Le site renvoie vers des sites tiers (démonstrations de projets, dépôts de code). Leur contenu et leurs pratiques
+        Le site renvoie vers des sites tiers (sites réalisés, démonstrations de projets). Leur contenu et leurs pratiques
         relèvent de leurs éditeurs.
       </p>
     </LegalPage>

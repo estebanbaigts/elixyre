@@ -13,6 +13,13 @@ type Env = ContactEnv & {
 export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
+    // Next.js nomme certains fichiers de navigation avec « $ » (segments dynamiques, ex. $d$slug).
+    // Le service de fichiers redirige « $ » vers « %24 » ; si un intermédiaire décode de nouveau,
+    // la redirection boucle. On demande donc directement la forme encodée.
+    if (url.pathname.includes('$')) {
+      url.pathname = url.pathname.replaceAll('$', '%24');
+      return env.ASSETS.fetch(new Request(url, request));
+    }
     if (url.pathname === '/api/contact') {
       return handleContact(request, env, {
         send: async (from, to, raw) => {

@@ -1,5 +1,6 @@
 // Génère les variantes AVIF et WebP de chaque image déclarée dans content/images.ts.
-// Usage : npm run images
+// Usage : npm run images            toutes les images
+//         npm run images -- nom …   seulement celles-ci
 import { mkdir, stat } from 'node:fs/promises';
 import sharp from 'sharp';
 import { images } from '../content/images.ts';
@@ -9,7 +10,10 @@ const OUT = 'public/images';
 
 await mkdir(OUT, { recursive: true });
 
+const only = process.argv.slice(2);
+
 for (const [name, spec] of Object.entries(images)) {
+  if (only.length && !only.includes(name)) continue;
   const input = `${SRC}/${name}.jpg`;
   for (const w of spec.widths) {
     const base = sharp(input).resize({ width: w, withoutEnlargement: true });
