@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   output: 'export',
   images: { unoptimized: true },
   reactStrictMode: true,
+  // Une page 404 commune : chaque langue a son propre gabarit racine (app/(fr) et app/(en)).
+  experimental: { globalNotFound: true },
 };
 
 export default nextConfig;

@@ -2,11 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { contactSchema, fieldErrors } from './contact-schema';
 
 const valid = {
-  type: 'site',
   nom: 'Marie Lefèvre',
   email: 'marie@example.com',
   entreprise: '',
-  message: 'Nous voulons refaire notre site et le relier à notre CRM.',
+  type: 'agents',
+  message: 'Nous voulons traiter nos demandes entrantes avec un agent relié au CRM.',
+  budget: '25-50k',
+  calendrier: '1-3-mois',
 };
 
 describe('contactSchema', () => {
@@ -14,24 +16,18 @@ describe('contactSchema', () => {
     expect(contactSchema.safeParse(valid).success).toBe(true);
   });
 
-  it('rend l’entreprise facultative', () => {
-    const r = contactSchema.safeParse({ ...valid, entreprise: undefined });
-    expect(r.success && r.data.entreprise).toBe('');
+  it('rend l’entreprise, le budget et le calendrier facultatifs', () => {
+    for (const vide of [undefined, '']) {
+      const r = contactSchema.safeParse({ ...valid, entreprise: vide, budget: vide, calendrier: vide });
+      expect(r.success && [r.data.entreprise, r.data.budget, r.data.calendrier]).toEqual(['', '', '']);
+    }
   });
 
-  it('refuse une adresse e-mail invalide, avec un message en français', () => {
-    const r = contactSchema.safeParse({ ...valid, email: 'marie@' });
-    expect(r.success).toBe(false);
-    if (!r.success) expect(fieldErrors(r.error).email).toBe('Indiquez une adresse e-mail valide.');
-  });
-
-  it('refuse un message trop court et un type inconnu', () => {
-    const r = contactSchema.safeParse({ ...valid, message: 'Bonjour', type: 'pirate' });
+  it('renvoie un code par champ fautif', () => {
+    const r = contactSchema.safeParse({ ...valid, nom: ' ', email: 'marie@', type: 'pirate', message: 'Bonjour', budget: '1M' });
     expect(r.success).toBe(false);
     if (!r.success) {
-      const e = fieldErrors(r.error);
-      expect(e.message).toBe('Écrivez au moins 20 caractères.');
-      expect(e.type).toBe('Choisissez un type de projet.');
+      expect(fieldErrors(r.error)).toEqual({ nom: 'nom', email: 'email', type: 'type', message: 'message', budget: 'choix' });
     }
   });
 

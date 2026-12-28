@@ -3,14 +3,9 @@
  * `npm run images` produit public/images/<nom>-<largeur>.{avif,webp}.
  */
 export const images = {
-  hero: { width: 2000, height: 1120, widths: [800, 1200, 2000] },
-  layers: { width: 1500, height: 1750, widths: [750, 1100, 1500] },
-  'flat-interface': { width: 2048, height: 1280, widths: [700, 1400] },
-  'flat-code': { width: 2048, height: 1280, widths: [700, 1400] },
-  'flat-ia': { width: 2048, height: 1280, widths: [700, 1400] },
-  audioscope: { width: 2880, height: 1800, widths: [900, 1400, 2000] },
-  'audioscope-mobile': { width: 1170, height: 2532, widths: [360, 720] },
   portrait: { width: 600, height: 600, widths: [400, 600] },
+  // Icône de l’app Yumi, sur fond noir.
+  'yumi-icone': { width: 840, height: 840, widths: [420, 840] },
 } as const satisfies Record<string, { width: number; height: number; widths: readonly number[] }>;
 
 export type ImageName = keyof typeof images;

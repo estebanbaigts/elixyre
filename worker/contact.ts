@@ -1,6 +1,6 @@
 // Traitement d’une demande de contact. Aucun message n’est stocké : il est validé,
 // puis transmis par e-mail ; la réponse ne dit « envoyé » que si l’envoi a réussi.
-import { contactSchema, envelopeSchema, MIN_FILL_MS, projectTypes, type Contact } from '../lib/contact-schema';
+import { budgets, contactSchema, envelopeSchema, MIN_FILL_MS, projectTypes, timelines, type Contact } from '../lib/contact-schema';
 import { buildMessage } from './mime';
 
 export type ContactEnv = {
@@ -50,6 +50,8 @@ export async function handleContact(request: Request, env: ContactEnv, deps: Dep
   if (!origin || !allowed.includes(origin)) return fail(403, 'origin');
 
   if (!(request.headers.get('content-type') ?? '').includes('application/json')) return fail(415, 'format');
+  // Une taille annoncée trop grande est refusée avant de lire le corps.
+  if (Number(request.headers.get('content-length') ?? 0) > MAX_BODY) return fail(413, 'format');
   const raw = await request.text();
   if (raw.length > MAX_BODY) return fail(413, 'format');
 
@@ -84,7 +86,7 @@ export async function handleContact(request: Request, env: ContactEnv, deps: Dep
     to: env.CONTACT_TO,
     replyTo: parsed.data.email,
     subject: subjectFor(parsed.data),
-    text: bodyFor(parsed.data, new Date(now)),
+    text: bodyFor(parsed.data, new Date(now), envelope.data.langue),
     date: new Date(now),
   });
 
@@ -100,7 +102,7 @@ function subjectFor(c: Contact) {
   return `Nouvelle demande : ${projectTypes[c.type]} · ${c.nom}${c.entreprise ? ` (${c.entreprise})` : ''}`;
 }
 
-function bodyFor(c: Contact, date: Date) {
+function bodyFor(c: Contact, date: Date, langue: 'fr' | 'en') {
   const when = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'full', timeStyle: 'short', timeZone: 'Europe/Paris' }).format(date);
   return [
     `Demande reçue le ${when} depuis le formulaire d’elixyre.fr.`,
@@ -109,6 +111,9 @@ function bodyFor(c: Contact, date: Date) {
     `Nom : ${c.nom}`,
     `E-mail : ${c.email}`,
     `Entreprise : ${c.entreprise || '(non précisée)'}`,
+    `Budget indicatif : ${c.budget ? budgets[c.budget] : '(non précisé)'}`,
+    `Calendrier : ${c.calendrier ? timelines[c.calendrier] : '(non précisé)'}`,
+    `Langue de la page : ${langue === 'en' ? 'anglais' : 'français'}`,
     '',
     'Description du besoin :',
     '',

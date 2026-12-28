@@ -1,29 +1,33 @@
 <!doctype html>
-<!-- Image de partage (Open Graph), 1200 × 630. Rendu : voir README, section « Image de partage ». -->
+<!-- Image de partage (Open Graph), 1200 × 630. Ajouter #en à l’adresse pour la version anglaise. Rendu : voir README. -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <style>
-  @font-face { font-family: Inter; src: url(../../app/fonts/inter-latin-var.woff2) format('woff2'); font-weight: 100 900; }
+  @font-face { font-family: Elixyre; src: url(../../app/fonts/elixyre-sans-latin-var.woff2) format('woff2'); font-weight: 380 680; font-stretch: 100% 120%; }
   * { margin: 0; box-sizing: border-box; }
   html, body { width: 1200px; height: 630px; overflow: hidden; }
-  body { position: relative; background: #f6f1ea; color: #2b2521; font-family: Inter, sans-serif; }
-  .shot { position: absolute; right: -250px; bottom: -120px; width: 1020px; }
-  .copy { position: absolute; left: 72px; top: 64px; bottom: 64px; width: 560px; display: flex; flex-direction: column; justify-content: space-between; }
-  .logo { font-size: 34px; font-weight: 650; letter-spacing: -0.04em; }
-  .logo i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #a9442a; margin-left: 2px; }
-  h1 { text-wrap: balance; font-size: 58px; line-height: 1.04; font-weight: 650; letter-spacing: -0.042em; }
-  h1 span { display: block; color: #8e8177; }
-  p { font-size: 22px; font-weight: 500; letter-spacing: -0.016em; color: #675c54; }
-  p b { color: #a9442a; font-weight: 600; }
+  body { position: relative; background: linear-gradient(#fff, #edf2ff 60%, #fff); color: #0a1440; font-family: Elixyre, sans-serif; font-stretch: 116%; }
+  .logo { position: absolute; left: 64px; top: 56px; display: flex; align-items: center; gap: 14px; font-size: 34px; font-weight: 600; letter-spacing: -.03em; }
+  h1 { position: absolute; left: 64px; top: 176px; width: 600px; font-size: 76px; line-height: 1.02; font-weight: 540; letter-spacing: -.035em; text-wrap: balance; }
+  p { position: absolute; left: 64px; bottom: 56px; font-size: 24px; font-stretch: 100%; color: #4b5680; }
+  img { position: absolute; right: 0; top: 0; height: 630px; }
 </style>
 </head>
 <body>
-  <img class="shot" src="../images/hero.jpg" alt="">
-  <div class="copy">
-    <div class="logo">Elixyre<i></i></div>
-    <h1>Du design au développement. <span>De l’automatisation à&nbsp;l’IA.</span></h1>
-    <p>Studio digital &amp; tech · <b>elixyre.fr</b></p>
+  <div class="logo">
+    <svg width="43" height="36" viewBox="0 0 26 22"><circle cx="3.2" cy="5.6" r="3.2" fill="#1746f0"/><circle cx="16" cy="12" r="10" fill="#0a27a6"/><circle cx="16" cy="12" r="3.7" fill="#ffb938"/></svg>
+    Elixyre
   </div>
+  <p>Studio indépendant d’ingénierie IA</p>
+  <h1>Du problème complexe au système intelligent.</h1>
+  <img src="elixir.png" alt="">
+  <script>
+    if (location.hash === '#en') {
+      document.documentElement.lang = 'en';
+      document.querySelector('p').textContent = 'Independent AI engineering studio';
+      document.querySelector('h1').textContent = 'From complex problems to intelligent systems.';
+    }
+  </script>
 </body>
 </html>

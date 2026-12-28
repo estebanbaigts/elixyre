@@ -1,0 +1,77 @@
+.arch {
+  display: flex;
+  flex-direction: column;
+}
+
+.arch-column {
+  display: grid;
+  gap: 10px;
+}
+
+.arch-node {
+  padding: 14px 16px;
+  border: 1.5px solid var(--color-deep);
+  border-radius: 4px;
+  background: #fff;
+  line-height: 1.35;
+}
+
+.arch-node b {
+  display: block;
+  font-weight: 600;
+}
+
+.arch-node .lamp {
+  margin: 4px 0 12px 5px;
+}
+
+.arch-detail {
+  display: block;
+  margin-top: 3px;
+  font-size: 15px;
+  color: var(--color-ink-2);
+}
+
+.arch-links {
+  width: 100%;
+  height: 28px;
+  stroke: var(--color-deep);
+  stroke-width: 1.5;
+}
+
+.arch-links path:not(.arch-down) {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .arch {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .arch-column {
+    flex: 1 1 0;
+    grid-auto-rows: 1fr;
+    gap: 0;
+  }
+
+  .arch-cell {
+    display: grid;
+    align-items: center;
+    padding-block: 7px;
+  }
+
+  .arch-links {
+    flex: 0 1 72px;
+    min-width: 22px;
+    height: auto;
+  }
+
+  .arch-links path:not(.arch-down) {
+    display: inline;
+  }
+
+  .arch-down {
+    display: none;
+  }
+}

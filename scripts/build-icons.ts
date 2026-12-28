@@ -26,7 +26,7 @@ sizes.forEach((s, i) => {
 await writeFile('app/favicon.ico', Buffer.concat([header, ...pngs]));
 
 // Icône iPhone : carré plein, iOS arrondit lui-même les angles.
-const square = svg.replace('rx="7.5" ', '');
+const square = svg.replace('rx="7" ', '');
 await sharp(Buffer.from(square), { density: (72 * 180) / 32 }).resize(180, 180).png().toFile('app/apple-icon.png');
 
 console.log('app/favicon.ico (16, 32, 48 px) et app/apple-icon.png (180 px) générés.');

@@ -1,37 +1,25 @@
 @import "tailwindcss";
 
 /*
-  Elixyre — système visuel « Chaleureux. Précis. Construit. »
-  Lin, sable et cacao ; un seul accent, la terre cuite.
-  Contrastes WCAG (sur fond lin #F6F1EA) :
-    ink    #2B2521  13,4:1      ink-2  #675C54  5,8:1
-    ink-3  #8E8177  3,4:1  → grands textes uniquement (≥ 24 px)
-    accent #A9442A  5,3:1 ; texte blanc sur accent 5,9:1
+  Elixyre : blanc, bleu d’encre et ambre. L’élixir est un liquide : les formes sont pleines et arrondies.
+  Le voyant ambre n’a qu’un sens dans tout le site : ici, une personne décide.
 */
 @theme {
-  --color-bg: #f6f1ea;
-  --color-tile: #eee6db;
-  --color-paper: #fcfaf6;
-  --color-field: #fffdf9;
-  --color-line: #e2d8cb;
-  --color-line-strong: #d8ccbd;
-  --color-ink: #2b2521;
-  --color-ink-2: #675c54;
-  --color-ink-3: #8e8177;
-  --color-accent: #a9442a;
-  --color-accent-strong: #8f3820;
-  --color-soft: #f0a982;
-  --color-night: #2a211c;
-  --color-night-2: #33291f;
-  --color-mute: #b9ada2;
-  --color-danger: #a1281c;
+  --color-paper: #ffffff;
+  --color-wash: #edf2ff;
+  --color-line: #d3def6;
+  --color-field-line: #7787b4;
+  --color-ink: #0a1440;
+  --color-ink-2: #4b5680;
+  --color-deep: #0a27a6;
+  --color-deep-line: #4a64cc;
+  --color-blue: #1746f0;
+  --color-ice: #d3deff;
+  --color-lamp: #ffb938;
+  --color-danger: #b3261e;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-elixyre), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-jbm), ui-monospace, "SFMono-Regular", monospace;
-
-  --radius-tile: 28px;
-  --radius-card: 20px;
-  --radius-field: 14px;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -39,10 +27,12 @@
 @layer base {
   :root {
     color-scheme: light;
+    /* Marge latérale commune : le contenu ne dépasse jamais 1280 px. */
+    --gutter: max(clamp(20px, 4vw, 60px), calc((100vw - 1280px) / 2));
   }
 
   html {
-    scroll-padding-top: 72px;
+    scroll-padding-top: 88px;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -53,41 +43,34 @@
   }
 
   body {
-    background: var(--color-bg);
+    background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 17px;
-    line-height: 1.52;
-    letter-spacing: -0.011em;
-    font-optical-sizing: auto;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
     overflow-x: clip;
   }
 
   ::selection {
-    background: color-mix(in srgb, var(--color-soft) 55%, transparent);
+    background: var(--color-ice);
     color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-blue);
     outline-offset: 3px;
-    border-radius: 8px;
+    border-radius: 6px;
   }
 
   img,
-  canvas,
-  svg,
-  video {
+  svg {
     display: block;
     max-width: 100%;
   }
 
-  img,
-  canvas,
-  video {
+  img {
     height: auto;
   }
 
@@ -95,189 +78,211 @@
   h2,
   h3,
   h4 {
-    font-weight: 650;
+    font-weight: 560;
   }
 }
 
 @layer components {
   .wrap {
     width: 100%;
-    max-width: 1248px;
-    margin-inline: auto;
-    padding-inline: 24px;
+    padding-inline: var(--gutter);
+  }
+
+  #contenu {
+    /* Le fond de la page passe sous l’en-tête translucide. */
+    margin-top: -72px;
+    padding-top: 72px;
   }
 
   .band {
-    padding-block: clamp(88px, 11vw, 160px);
+    padding-block: clamp(64px, 8vw, 124px);
   }
 
-  .eyebrow {
-    font-size: 17px;
+  .on-deep {
+    background: var(--color-deep);
+    color: #fff;
+  }
+
+  .on-deep :focus-visible {
+    outline-color: #fff;
+  }
+
+  /* La largeur des lettres fait la hiérarchie : large pour les titres, normale pour le texte. */
+  .display,
+  .title,
+  .sub {
+    font-stretch: 116%;
+    text-wrap: balance;
+  }
+
+  .display {
+    font-size: clamp(42px, 5.9vw, 88px);
+    line-height: 1.01;
+    letter-spacing: -0.035em;
+    font-weight: 540;
+  }
+
+  .title {
+    font-size: clamp(31px, 4vw, 58px);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    font-weight: 540;
+  }
+
+  .sub {
+    font-weight: 560;
+    font-size: clamp(23px, 2.1vw, 31px);
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+  }
+
+  .minor {
+    font-size: 18px;
+    line-height: 1.35;
     font-weight: 600;
-    letter-spacing: -0.012em;
-    color: var(--color-accent);
-    margin-bottom: 14px;
   }
 
-  .h1 {
-    font-size: clamp(40px, min(5.6vw, 8.2vh), 78px);
-    line-height: 1.03;
-    font-weight: 650;
-    letter-spacing: -0.042em;
-    text-wrap: balance;
+  .label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-ink-2);
   }
 
-  .h2 {
-    font-size: clamp(34px, 4.4vw, 62px);
-    line-height: 1.05;
-    font-weight: 650;
-    letter-spacing: -0.037em;
-    text-wrap: balance;
-  }
-
-  .h3 {
-    font-size: clamp(26px, 2.3vw, 34px);
-    line-height: 1.12;
-    font-weight: 650;
-    letter-spacing: -0.026em;
-    text-wrap: balance;
-  }
-
-  /* Deuxième ton des titres : grège, réservé aux grands textes. */
-  .muted {
-    color: var(--color-ink-3);
+  .on-deep .label {
+    color: var(--color-ice);
   }
 
   .lead {
-    font-size: clamp(18px, 1.5vw, 21px);
-    line-height: 1.45;
-    letter-spacing: -0.016em;
+    font-size: clamp(18px, 1.45vw, 21px);
+    line-height: 1.5;
     color: var(--color-ink-2);
     text-wrap: pretty;
+  }
+
+  .on-deep .lead {
+    color: var(--color-ice);
   }
 
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    min-height: 48px;
-    padding-inline: 24px;
-    border: 0;
+    min-height: 52px;
+    padding-inline: 26px;
+    border: 1px solid var(--color-deep);
     border-radius: 999px;
-    background: var(--color-accent);
+    background: var(--color-deep);
     color: #fff;
     font-size: 17px;
-    font-weight: 500;
-    letter-spacing: -0.012em;
+    font-weight: 560;
     white-space: nowrap;
     cursor: pointer;
     transition:
-      background-color 0.3s var(--ease-out-soft),
-      transform 0.3s var(--ease-out-soft);
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s;
   }
 
   .btn:hover {
-    background: var(--color-accent-strong);
+    background: var(--color-blue);
+    border-color: var(--color-blue);
   }
 
-  .btn:active {
-    transform: scale(0.98);
-  }
-
-  .btn:disabled,
   .btn[aria-disabled="true"] {
     cursor: progress;
     opacity: 0.7;
   }
 
+  .btn-line {
+    background: transparent;
+    color: var(--color-deep);
+  }
+
+  .btn-line:hover {
+    color: #fff;
+  }
+
   .btn-sm {
-    min-height: 36px;
-    padding-inline: 16px;
-    font-size: 14px;
+    min-height: 44px;
+    padding-inline: 18px;
+    font-size: 15px;
   }
 
-  .btn-light {
-    background: var(--color-paper);
-    color: var(--color-ink);
+  .on-deep .btn {
+    border-color: #fff;
+    background: #fff;
+    color: var(--color-deep);
   }
 
-  .btn-light:hover {
-    background: #efe7dc;
+  .on-deep .btn:hover {
+    border-color: var(--color-ice);
+    background: var(--color-ice);
+  }
+
+  .on-deep .btn-line {
+    border-color: rgb(255 255 255 / 0.55);
+    background: color-mix(in srgb, var(--color-deep) 60%, transparent);
+    color: #fff;
+  }
+
+  .on-deep .btn-line:hover {
+    border-color: #fff;
+    background: #fff;
+    color: var(--color-deep);
   }
 
   .lnk {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--color-accent);
-    font-weight: 500;
-    letter-spacing: -0.012em;
+    font-weight: 560;
+    color: var(--color-blue);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    transition: text-decoration-color 0.2s;
   }
 
   .lnk:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    text-decoration-color: currentColor;
   }
 
-  .lnk .chev {
-    display: inline-block;
-    transition: transform 0.3s var(--ease-out-soft);
+  .on-deep .lnk {
+    color: #fff;
   }
 
-  .lnk:hover .chev {
-    transform: translateX(3px);
-  }
-
-  .tile {
-    position: relative;
-    overflow: hidden;
-    border-radius: var(--radius-tile);
-    background: var(--color-tile);
-  }
-
-  .tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--color-ink-2);
-  }
-
-  .tag::before {
-    content: "";
-    width: 7px;
-    height: 7px;
+  /* Le voyant : ici, une personne décide. */
+  .lamp {
+    display: block;
+    width: 14px;
+    height: 14px;
     border-radius: 50%;
-    background: currentColor;
+    background: var(--color-lamp);
+    box-shadow:
+      0 0 0 5px color-mix(in srgb, var(--color-lamp) 24%, transparent),
+      0 0 22px 4px color-mix(in srgb, var(--color-lamp) 55%, transparent);
   }
 
-  /* Texte de prose (pages légales, études de cas). */
   .prose-elx {
-    max-width: 760px;
+    max-width: 720px;
     color: var(--color-ink-2);
   }
 
   .prose-elx h2 {
     margin-top: 56px;
-    font-size: 28px;
-    line-height: 1.15;
-    letter-spacing: -0.024em;
+    font-size: 27px;
+    line-height: 1.2;
+    font-stretch: 112%;
+    letter-spacing: -0.02em;
     color: var(--color-ink);
   }
 
   .prose-elx h3 {
     margin-top: 32px;
-    font-size: 20px;
-    letter-spacing: -0.018em;
+    font-size: 19px;
     color: var(--color-ink);
   }
 
-  .prose-elx p,
-  .prose-elx ul,
-  .prose-elx dl {
-    margin-top: 16px;
+  .prose-elx :is(p, ul) {
+    margin-top: 14px;
   }
 
   .prose-elx ul {
@@ -290,7 +295,7 @@
   }
 
   .prose-elx a {
-    color: var(--color-accent);
+    color: var(--color-blue);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -301,96 +306,12 @@
   }
 }
 
-/* Trait vertical qui avance au défilement et allume chaque étape (data-rail="y", voir Choreography). */
-.vrail {
-  position: relative;
-  padding-left: 34px;
-}
-
-.vrail-track {
-  position: absolute;
-  left: 5px;
-  top: 29px;
-  bottom: 0;
-  width: 2px;
-  border-radius: 2px;
-  background: #d9cdbe;
-}
-
-.vrail-track i {
-  position: absolute;
-  inset: 0;
-  border-radius: 2px;
-  background: var(--color-accent);
-  transform-origin: center top;
-}
-
-.vrail [data-rail-step] {
-  position: relative;
-}
-
-.vrail [data-rail-step]::before {
-  content: "";
-  position: absolute;
-  top: 23px;
-  left: -34px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--color-tile);
-  border: 2px solid #c9bbab;
-  transition:
-    border-color 0.4s,
-    background-color 0.4s;
-}
-
-.vrail [data-rail-step].is-on::before {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
-}
-
-/* Le trait s’arrête au dernier point : on masque ce qui dépasse dessous. */
-.vrail [data-rail-step]:last-child::after {
-  content: "";
-  position: absolute;
-  top: 35px;
-  bottom: 0;
-  left: -37px;
-  width: 18px;
-  background: var(--color-tile);
-}
-
-/* Apparition commune : le hero au chargement, les liens du menu mobile à l’ouverture. */
-@keyframes elx-rise {
-  from {
-    opacity: 0;
-    transform: translateY(22px);
-  }
-}
-
-@keyframes elx-drop {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .menu-panel:not([hidden]) {
-    animation: elx-drop 0.35s var(--ease-out-soft);
-  }
-
-  .menu-panel:not([hidden]) li {
-    animation: elx-rise 0.55s var(--ease-out-soft) backwards;
-    animation-delay: calc(var(--i, 0) * 50ms + 40ms);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
