@@ -1,0 +1,251 @@
+.visual {
+  display: grid;
+  align-content: center;
+  min-height: clamp(300px, 30vw, 420px);
+  padding: clamp(20px, 3vw, 44px);
+  overflow: hidden;
+  border-radius: clamp(22px, 2.4vw, 36px);
+}
+
+/* AgentOps : une trace, barre par barre. */
+.visual-trace {
+  background: var(--color-wash);
+}
+
+.trace-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 38%) 1fr;
+  align-items: center;
+  gap: 16px;
+  padding-block: 9px;
+}
+
+.trace-row b,
+.trace-row small {
+  display: block;
+  line-height: 1.3;
+}
+
+.trace-row b {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.trace-row small {
+  font-size: 14px;
+  color: var(--color-ink-2);
+}
+
+.trace-track {
+  position: relative;
+  height: 22px;
+}
+
+.trace-track i {
+  position: absolute;
+  inset-block: 0;
+  border-radius: 99px;
+  background: var(--color-deep);
+}
+
+.trace-row:first-of-type .trace-track i {
+  background: color-mix(in srgb, var(--color-deep) 22%, #fff);
+}
+
+/* Échec : hachures, pour ne pas dépendre de la couleur seule. */
+.trace-row[data-failed] .trace-track i {
+  background: repeating-linear-gradient(-45deg, var(--color-deep) 0 2px, transparent 2px 6px);
+  outline: 1.5px solid var(--color-deep);
+  outline-offset: -1.5px;
+}
+
+/* Yumi : le personnage, sur son noir. */
+.visual-yumi {
+  justify-items: center;
+  background: #000;
+}
+
+/* Groupe SOS : un point par utilisateur. */
+.visual-users {
+  gap: 22px;
+  background: var(--color-deep);
+  color: var(--color-ice);
+  font-size: 15px;
+}
+
+.visual-users svg {
+  width: 100%;
+}
+
+/* Morning : quatre sources, un calcul. */
+.visual-sources {
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  background: #dfe9f8;
+}
+
+.visual-sources ul {
+  display: grid;
+  grid-auto-rows: 1fr;
+  height: min(240px, 100%);
+}
+
+.visual-sources li {
+  display: flex;
+  align-items: center;
+  padding-right: 14px;
+  font-size: clamp(15px, 1.5vw, 21px);
+  font-weight: 560;
+}
+
+.visual-sources svg {
+  width: 100%;
+  height: min(240px, 100%);
+  stroke: var(--color-deep);
+  stroke-width: 2;
+}
+
+.visual-sources p {
+  padding: 14px 16px;
+  background: var(--color-deep);
+  color: #fff;
+  font-size: clamp(15px, 1.5vw, 21px);
+  font-weight: 560;
+}
+
+@media (max-width: 520px) {
+  .visual-sources {
+    padding-inline: 16px;
+  }
+
+  .visual-sources li {
+    max-width: 92px;
+    line-height: 1.2;
+  }
+
+  .visual-sources p {
+    padding: 12px 10px;
+  }
+
+  .trace-row {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+}
+
+.yumi {
+  position: relative;
+  width: min(300px, 62%);
+}
+
+.yumi-eyes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+
+.yumi-pupil {
+  transform: translate(calc(var(--px, 0) * 20px), calc(var(--py, 0) * 30px));
+  transition: transform 0.18s ease-out;
+}
+
+.yumi-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.users-light {
+  mask: radial-gradient(circle 95px at calc(50% + var(--px, 0) * 50%) calc(50% + var(--py, 0) * 50%), #000 30%, transparent);
+}
+
+.sources-run {
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 26;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-live="ready"] .trace-track i {
+    animation: trace-grow 1s linear both paused;
+    transform-origin: left;
+  }
+
+  [data-live][data-on] .trace-track i {
+    animation-play-state: running;
+  }
+
+  [data-on] .sources-run {
+    animation: sources-run 1.1s linear infinite;
+  }
+
+  [data-on] .yumi {
+    animation: yumi-float 5s ease-in-out infinite;
+  }
+
+  [data-on] .yumi-eye {
+    animation: yumi-blink 4.6s infinite;
+  }
+
+  @media (hover: none) {
+    [data-on] .users-light {
+      animation: users-drift 9s ease-in-out infinite alternate;
+    }
+  }
+}
+
+@keyframes trace-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes sources-run {
+  to {
+    stroke-dashoffset: -26.1;
+  }
+}
+
+@keyframes yumi-float {
+  50% {
+    transform: translateY(-9px) rotate(1.2deg);
+  }
+}
+
+@keyframes yumi-blink {
+  0%,
+  93%,
+  100% {
+    transform: none;
+  }
+  96% {
+    transform: scaleY(0.06);
+  }
+}
+
+@keyframes users-drift {
+  from {
+    --px: -0.8;
+    --py: 0.3;
+  }
+  to {
+    --px: 0.8;
+    --py: -0.3;
+  }
+}
+
+@property --px {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --py {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.visual-sources p {
+  border-radius: 999px;
+}

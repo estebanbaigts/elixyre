@@ -1,74 +1,81 @@
 import Link from 'next/link';
+import { dictionary } from '@/content';
 import { site } from '@/content/site';
+import { homeAnchor, legalPath, routes, type Locale } from '@/lib/routes';
+import { Logo } from './Logo';
 
-const columns = [
-  {
-    title: 'Expertises',
-    links: [
-      { href: '/#expertises', label: 'Création web' },
-      { href: '/#expertises', label: 'Automatisation et IA' },
-      { href: '/#expertises', label: 'Développement sur mesure' },
-    ],
-  },
-  {
-    title: 'Studio',
-    links: [
-      { href: '/#realisations', label: 'Réalisations' },
-      { href: '/#methode', label: 'Méthode' },
-      { href: '/#a-propos', label: 'À propos' },
-      { href: '/#faq', label: 'Questions fréquentes' },
-    ],
-  },
-  {
-    title: 'Contact',
-    wide: true,
-    links: [
-      { href: `mailto:${site.email}`, label: site.email },
-      { href: site.phone.href, label: site.phone.display },
-      { href: '/#contact', label: 'Formulaire' },
-    ],
-  },
-  {
-    title: 'Informations',
-    links: [
-      { href: '/mentions-legales', label: 'Mentions légales' },
-      { href: '/confidentialite', label: 'Confidentialité' },
-    ],
-  },
-];
+const link = 'inline-block py-1.5 text-ink-2 [overflow-wrap:anywhere] hover:text-ink hover:underline';
 
-export function Footer() {
+export function Footer({ locale }: { locale: Locale }) {
+  const { ui } = dictionary(locale);
+  const pages = [
+    { href: routes.services[locale], label: ui.services },
+    { href: routes.work[locale], label: ui.work },
+    { href: homeAnchor(locale, 'pourquoi'), label: ui.about },
+    { href: homeAnchor(locale, 'contact'), label: ui.contact },
+  ];
   return (
-    <footer className="bg-tile pt-14 pb-10 text-[13px] text-ink-2">
+    <footer className="border-t border-line pt-16 pb-10 text-[15px]">
       <div className="wrap">
-        <p className="border-b border-[#ddd1c2] pb-7 text-[15px] text-ink">{site.tagline}</p>
-        <div className="grid grid-cols-2 gap-6 py-7 md:grid-cols-4">
-          {columns.map((col) => (
-            <div key={col.title} className={'wide' in col ? 'col-span-2 md:col-span-1' : undefined}>
-              <h2 className="mb-2.5 text-[13px] font-semibold text-ink">{col.title}</h2>
-              <ul>
-                {col.links.map((l) => (
-                  <li key={l.label}>
-                    {l.href.startsWith('/') ? (
-                      <Link href={l.href} className="block py-1 [overflow-wrap:anywhere] hover:text-ink hover:underline">
-                        {l.label}
-                      </Link>
-                    ) : (
-                      <a href={l.href} className="block py-1 [overflow-wrap:anywhere] hover:text-ink hover:underline">
-                        {l.label}
-                      </a>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="sm:col-span-2 lg:col-span-5">
+            <Logo />
+            <p className="mt-5 max-w-[360px] text-[17px] text-ink-2">{ui.footerLine}</p>
+          </div>
+          <nav aria-label={ui.pages} className="lg:col-span-2">
+            <h2 className="mb-2 text-[15px] font-semibold">{ui.pages}</h2>
+            <ul>
+              {pages.map((p) => (
+                <li key={p.href}>
+                  <Link href={p.href} className={link}>
+                    {p.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="lg:col-span-3">
+            <h2 className="mb-2 text-[15px] font-semibold">{ui.contact}</h2>
+            <ul>
+              <li>
+                <a href={`mailto:${site.email}`} className={link}>
+                  {site.email}
+                </a>
+              </li>
+              <li>
+                <a href={site.phone.href} className={link}>
+                  {locale === 'fr' ? site.phone.display : site.phone.international}
+                </a>
+              </li>
+              <li className="py-1.5 text-ink-2">{ui.location}</li>
+            </ul>
+          </div>
+          <div className="lg:col-span-2">
+            <h2 className="mb-2 text-[15px] font-semibold">{ui.information}</h2>
+            <ul>
+              <li>
+                <a href={legalPath} hrefLang="fr" className={link}>
+                  {ui.legal}
+                </a>
+              </li>
+              <li>
+                <Link href={routes.privacy[locale]} className={link}>
+                  {ui.privacy}
+                </Link>
+              </li>
+              <li>
+                <a href={site.github} className={link}>
+                  GitHub
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
-        <div className="flex flex-wrap justify-between gap-4 border-t border-[#ddd1c2] pt-5">
+        <div className="mt-14 flex flex-wrap justify-between gap-x-8 gap-y-2 text-ink-2">
           <p>
-            © {new Date().getFullYear()} {site.name} · SIRET {site.legal.siret}
+            © {new Date().getFullYear()} {site.name}, SIRET {site.legal.siret}
           </p>
-          <p>Conçu et développé par {site.name}.</p>
+          <p>{ui.madeBy}</p>
         </div>
       </div>
     </footer>

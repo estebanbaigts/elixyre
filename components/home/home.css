@@ -1,0 +1,437 @@
+/* Accueil : l’élixir, la démonstration, les étapes. */
+.hero {
+  overflow: hidden;
+  margin-top: -72px;
+  padding-top: 72px;
+  background: linear-gradient(var(--color-paper) 72px, var(--color-wash) 42%, var(--color-paper));
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(32px, 5vw, 64px);
+}
+
+.hero-stage {
+  position: relative;
+  height: min(112vw, 520px);
+  margin-inline: calc(var(--gutter) * -1);
+}
+
+@media (min-width: 960px) {
+  .hero-grid {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: clamp(560px, calc(100svh - 72px), 820px);
+  }
+
+  .hero-copy {
+    width: 46%;
+    padding-block: 40px 72px;
+    pointer-events: none;
+  }
+
+  .hero-copy a {
+    pointer-events: auto;
+  }
+
+  .hero-stage {
+    position: absolute;
+    inset-block: 0;
+    right: calc(var(--gutter) * 0.2);
+    width: min(57vw, 860px);
+    height: auto;
+    margin: 0;
+  }
+}
+
+/* Démonstration */
+.demo {
+  display: grid;
+  gap: 32px;
+  scroll-margin-top: 88px;
+  margin-inline: min(1.4vw, 20px);
+  padding: clamp(40px, 6vw, 84px) calc(var(--gutter) - min(1.4vw, 20px));
+  border-radius: clamp(28px, 3.4vw, 48px);
+  background: var(--color-wash);
+}
+
+.demo-tabs {
+  display: grid;
+  gap: 6px;
+  margin-top: 28px;
+}
+
+.demo-tabs button {
+  padding: 14px 20px;
+  border-radius: 20px;
+  text-align: left;
+  color: var(--color-ink-2);
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+
+.demo-tabs [aria-selected="false"]:hover {
+  color: var(--color-ink);
+}
+
+.demo-tabs b {
+  display: block;
+  font-size: clamp(19px, 1.7vw, 24px);
+  font-weight: 560;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+}
+
+.demo-tabs span {
+  display: block;
+  margin-top: 2px;
+  font-size: 16px;
+}
+
+.demo-tabs [aria-selected="true"] {
+  background: var(--color-deep);
+  color: #fff;
+}
+
+.demo-tabs [aria-selected="true"] span {
+  color: var(--color-ice);
+}
+
+.demo-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 560px;
+  padding: clamp(20px, 3vw, 40px);
+  border-radius: clamp(24px, 2.6vw, 36px);
+  background: #fff;
+}
+
+.demo-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 20px;
+  font-size: 15px;
+}
+
+.demo-fiction {
+  color: var(--color-ink-2);
+}
+
+.demo-request {
+  align-self: flex-start;
+  max-width: 460px;
+  margin-top: 14px;
+  padding: 16px 22px 18px;
+  border-radius: 24px 24px 24px 6px;
+  background: var(--color-wash);
+}
+
+.demo-request small {
+  font-size: 14px;
+  color: var(--color-ink-2);
+}
+
+.demo-request p {
+  margin-top: 2px;
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.35;
+  font-weight: 560;
+}
+
+.demo-steps {
+  display: grid;
+  gap: 14px;
+  margin-block: 26px;
+  padding-left: 6px;
+}
+
+.demo-steps li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 17px;
+  transition: opacity 0.3s;
+}
+
+.demo-steps [data-state="todo"] {
+  opacity: 0.35;
+}
+
+.demo-steps i {
+  position: relative;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--color-line);
+  border-radius: 50%;
+}
+
+.demo-steps [data-state="done"] i {
+  border-color: var(--color-deep);
+  background: var(--color-deep);
+}
+
+.demo-steps [data-state="done"] i::after {
+  content: "";
+  position: absolute;
+  inset: 3px 6px 6px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(42deg);
+}
+
+.demo-steps [data-state="doing"] i {
+  border-color: var(--color-blue);
+  border-right-color: transparent;
+  animation: demo-turn 0.7s linear infinite;
+}
+
+.demo-cases {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 5px;
+  max-width: 460px;
+  margin-bottom: 24px;
+}
+
+.demo-cases i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-line);
+  transition: background-color 0.3s;
+}
+
+.demo-cases[data-on] i {
+  background: var(--color-blue);
+}
+
+/* Moins bonne réponse : un anneau vide, lisible sans la couleur. */
+.demo-cases[data-checked] [data-worse] {
+  background: #fff;
+  box-shadow: inset 0 0 0 3px var(--color-danger);
+}
+
+.demo-decision {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 16px 18px;
+  min-height: 150px;
+  margin-top: auto;
+  padding: 22px 24px;
+  border-radius: 24px;
+  background: #fff6e3;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.demo-decision[data-on] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.35s,
+    transform 0.5s var(--ease-out-soft),
+    background-color 0.3s;
+}
+
+.demo-decision p {
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.35;
+  font-weight: 560;
+  text-wrap: balance;
+}
+
+.demo-decision div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  grid-column: 2;
+}
+
+.demo-decision[data-choice] {
+  background: var(--color-wash);
+}
+
+.demo-decision[data-choice] .lamp {
+  background: var(--color-deep);
+  box-shadow: none;
+}
+
+@media (min-width: 960px) {
+  .demo {
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(32px, 5vw, 80px);
+    align-items: center;
+  }
+}
+
+@keyframes demo-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Étapes : le liquide est dessiné sur un seul calque, à l’emplacement de chaque .steps-drop. */
+.steps {
+  position: relative;
+  display: grid;
+  gap: 8px 24px;
+  pointer-events: none;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: clamp(92px, 34vw, 132px) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+
+.steps-drop {
+  aspect-ratio: 1.12;
+}
+
+@media (min-width: 720px) {
+  .steps {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 24px;
+  }
+
+  .steps li {
+    display: block;
+  }
+
+  .steps-drop {
+    margin-bottom: 16px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .steps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Contrôle : fond nuit, une lumière que l’on déplace. */
+.control {
+  position: relative;
+  overflow: hidden;
+  margin: clamp(16px, 2vw, 28px) min(1.4vw, 20px) 0;
+  border-radius: clamp(28px, 3.4vw, 48px);
+  background: #050b2e;
+  color: #fff;
+}
+
+.control .lead {
+  color: var(--color-ice);
+}
+
+.control-copy {
+  position: relative;
+  z-index: 1;
+  padding: clamp(44px, 6vw, 92px) calc(var(--gutter) - min(1.4vw, 20px));
+  pointer-events: none;
+}
+
+.control-copy .display {
+  max-width: 8.5ch;
+}
+
+.control ul {
+  display: grid;
+  gap: 18px;
+  margin-top: 36px;
+  color: var(--color-ice);
+}
+
+.control li b {
+  display: block;
+  font-size: 19px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.liquid.control-liquid {
+  inset: 0 0 auto;
+  height: min(100vw, 460px);
+}
+
+@media (max-width: 899.98px) {
+  .control-copy {
+    padding-top: min(98vw, 450px);
+  }
+}
+
+@media (min-width: 900px) {
+  .control {
+    display: flex;
+    align-items: center;
+    min-height: min(820px, 88svh);
+  }
+
+  .control ul {
+    max-width: 340px;
+    margin-top: 44px;
+  }
+
+  .liquid.control-liquid {
+    inset: 0 0 0 auto;
+    width: 62%;
+    height: auto;
+  }
+}
+
+.start-list {
+  display: grid;
+  gap: 10px;
+}
+
+.start-list li {
+  padding: 15px 20px;
+  border-radius: 20px;
+  background: var(--color-wash);
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.35;
+  font-weight: 560;
+}
+
+@media (min-width: 640px) {
+  .start-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .start-list li {
+    display: flex;
+    align-items: end;
+    min-height: 132px;
+    padding: 20px 26px;
+    border-radius: 24px;
+  }
+}
+
+/* Le portrait prend la forme d’une goutte, qui bouge à peine. */
+.portrait {
+  overflow: hidden;
+  border-radius: 46% 54% 50% 50% / 52% 48% 54% 46%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portrait {
+    animation: portrait-drift 11s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes portrait-drift {
+  50% {
+    border-radius: 54% 46% 45% 55% / 46% 54% 47% 53%;
+  }
+  to {
+    border-radius: 48% 52% 56% 44% / 55% 45% 52% 48%;
+  }
+}

@@ -1,0 +1,111 @@
+/* Panneau et champs du formulaire de contact. */
+.contact-panel {
+  padding: clamp(22px, 3.4vw, 48px);
+  border-radius: 28px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.contact-panel .btn {
+  border-color: var(--color-deep);
+  background: var(--color-deep);
+  color: #fff;
+}
+
+.contact-panel .btn-line {
+  background: transparent;
+  color: var(--color-deep);
+}
+
+.contact-panel .btn:hover {
+  border-color: var(--color-blue);
+  background: var(--color-blue);
+  color: #fff;
+}
+
+.contact-panel :focus-visible {
+  outline-color: var(--color-blue);
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.field {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-field-line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--color-ink);
+  font: inherit;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+select.field {
+  appearance: none;
+  padding-right: 40px;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230a1f44' stroke-width='1.6'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")
+    no-repeat right 15px center;
+  cursor: pointer;
+}
+
+textarea.field {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.field:hover {
+  border-color: var(--color-ink);
+}
+
+.field:focus,
+.field:focus-visible {
+  /* Contour transparent conservé pour les modes de contraste forcé. */
+  outline: 2px solid transparent;
+  border-color: var(--color-blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-blue) 22%, transparent);
+}
+
+.field[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.contact-alert {
+  padding: 16px 18px;
+  border: 1px solid var(--color-danger);
+  border-radius: 14px;
+  color: var(--color-ink-2);
+}
+
+/* Piège à robots, hors de l’écran. */
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Le liquide de contact accompagne la saisie ; il n’a de sens qu’à côté du formulaire. */
+.contact-liquid {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .contact-liquid {
+    position: relative;
+    display: block;
+    flex: 1;
+    min-height: 300px;
+    margin: 8px 0 -40px calc(var(--gutter) * -0.5);
+  }
+}

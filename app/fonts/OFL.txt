@@ -1,14 +1,16 @@
 Polices auto-hébergées dans ce dossier
 ======================================
 
-inter-latin-var.woff2
-  Inter (axes opsz et wght), sous-ensemble latin.
-  Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
-  Fichier issu du paquet @fontsource-variable/inter 5.x.
+elixyre-sans-latin-var.woff2
+  Elixyre Sans : version modifiée de Mona Sans, réduite aux signes latins et aux
+  axes utiles (wdth 100 à 120, wght 380 à 680). Le nom a été changé, comme la
+  licence le demande pour une version modifiée.
+  Copyright 2022 The Mona Sans Project Authors (https://github.com/github/mona-sans),
+  avec le nom réservé « Mona ».
 
 jetbrains-mono-latin-var.woff2
   JetBrains Mono (axe wght), sous-ensemble latin. Utilisée uniquement pour
-  le texte des écrans dessinés dans la scène 3D.
+  les extraits de code.
   Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
   Fichier issu du paquet @fontsource-variable/jetbrains-mono 5.x.
 

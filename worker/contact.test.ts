@@ -8,11 +8,13 @@ const env: ContactEnv = {
   CONTACT_TO: 'destinataire@example.com',
 };
 const valid = {
-  type: 'site',
+  type: 'agents',
   nom: 'Camille Martin',
   email: 'camille@example.com',
   entreprise: 'Atelier Éole',
-  message: 'Nous voulons refaire notre site vitrine et relier le formulaire à notre CRM.',
+  message: 'Nous voulons qualifier les demandes entrantes et relier le résultat à notre CRM.',
+  budget: '25-50k',
+  calendrier: '',
   site_web: '',
   t: NOW - 60_000,
 };
@@ -60,9 +62,20 @@ describe('handleContact', () => {
     const { head, text } = decode(raw);
     expect(head).toContain('Reply-To: camille@example.com');
     expect(head).toMatch(/^Subject: =\?UTF-8\?B\?/m);
-    expect(text).toContain('Type de projet : Site internet');
+    expect(text).toContain('Type de projet : Système agentique');
     expect(text).toContain('Entreprise : Atelier Éole');
-    expect(text).toContain('relier le formulaire à notre CRM');
+    expect(text).toContain('relier le résultat à notre CRM');
+    expect(text).toContain('Budget indicatif : 25 000 à 50 000 €');
+    expect(text).toContain('Calendrier : (non précisé)');
+    expect(text).toContain('Langue de la page : français');
+  });
+
+  it('indique la langue de la page, sans refuser une valeur inconnue', async () => {
+    for (const [langue, attendu] of [['en', 'anglais'], ['xx', 'français']] as const) {
+      const { res, d } = await call(req({ ...valid, langue }));
+      expect(res.status).toBe(200);
+      expect(decode(d.send.mock.calls[0]![2]).text).toContain(`Langue de la page : ${attendu}`);
+    }
   });
 
   it('signale l’échec d’envoi au lieu de simuler un succès', async () => {
@@ -91,6 +104,9 @@ describe('handleContact', () => {
     expect((await call(req('{pas du json'))).res.status).toBe(400);
     expect((await call(req(valid, { type: 'text/plain' }))).res.status).toBe(415);
     expect((await call(req({ ...valid, message: 'x'.repeat(30_000) }))).res.status).toBe(413);
+    const annonce = req(valid);
+    annonce.headers.set('content-length', '900000');
+    expect((await call(annonce)).res.status).toBe(413);
   });
 
   it('écarte les robots : piège rempli, envoi trop rapide ou formulaire trop ancien', async () => {
@@ -111,6 +127,7 @@ describe('handleContact', () => {
     const { res, body } = await call(req({ ...valid, email: 'pas-une-adresse', message: 'Court' }));
     expect(res.status).toBe(422);
     expect(body?.error).toBe('invalid');
+    expect((await call(req({ ...valid, budget: 'gratuit' }))).res.status).toBe(422);
   });
 
   it('applique la limite de débit par adresse IP', async () => {
